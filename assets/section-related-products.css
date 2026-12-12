@@ -1,0 +1,16 @@
+.related-products {
+  display: block;
+}
+
+.related-products__heading {
+  margin: 0 0 2.5rem;
+  text-align: center;
+}
+
+.related-products__heading.center {
+  text-align: center;
+}
+
+.related-products .product-grid {
+  justify-content: center;
+}

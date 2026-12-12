@@ -1,0 +1,202 @@
+{%- style -%}
+  .orca-cta-section {
+    padding: {{ section.settings.padding_top | default: 30 }}px 20px {{ section.settings.padding_bottom | default: 70 }}px;
+    background: #ffffff;
+  }
+
+  .orca-cta-card {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #15522F;
+    border-radius: 28px;
+    padding: 64px 36px;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 56px -12px rgba(21, 82, 47, 0.25);
+  }
+
+  .orca-cta-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(140, 43, 60, 0.38) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .orca-cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .orca-cta-title {
+    font-family: var(--font-heading-family, "Playfair Display", Georgia, serif);
+    font-size: clamp(2.8rem, 4vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    color: #ffffff;
+  }
+
+  .orca-cta-desc {
+    font-size: 1.65rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 32px;
+  }
+
+  .orca-cta-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .orca-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 32px;
+    border-radius: 9999px;
+    font-size: 1.55rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .orca-cta-btn--primary {
+    background: #D8EFE2;
+    color: #15522F !important;
+    box-shadow: 0 4px 16px rgba(21, 82, 47, 0.18);
+  }
+
+  .orca-cta-btn--primary:hover {
+    background: #8EC9A8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(21, 82, 47, 0.25);
+  }
+
+  .orca-cta-btn--secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .orca-cta-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+  }
+
+  @media screen and (max-width: 600px) {
+    .orca-cta-card {
+      padding: 44px 20px;
+    }
+    .orca-cta-btn {
+      width: 100%;
+    }
+  }
+{%- endstyle -%}
+
+<div class="orca-cta-section">
+  <div class="orca-cta-card">
+    <div class="orca-cta-inner">
+      <h2 class="orca-cta-title">{{ section.settings.title | default: 'Experience the GlowwMint Transformation' }}</h2>
+      <p class="orca-cta-desc">
+        {{ section.settings.text | default: 'Join thousands of women who have transformed their skin with clinical Korean beauty science. Discover your daily ritual today.' }}
+      </p>
+      <div class="orca-cta-buttons">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="orca-cta-btn orca-cta-btn--primary">
+            <span>{{ section.settings.button_label }}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_button_label != blank -%}
+          <a href="{{ section.settings.secondary_button_link | default: routes.contact_url }}" class="orca-cta-btn orca-cta-btn--secondary">
+            <span>{{ section.settings.secondary_button_label }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury CTA Card",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Experience the GlowwMint Transformation"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Join thousands of women who have transformed their skin with clinical Korean beauty science. Discover your daily ritual today."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary Button Label",
+      "default": "Explore All Products"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary Button Label",
+      "default": "Contact Skincare Specialists"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 70
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury CTA Card"
+    }
+  ]
+}
+{% endschema %}

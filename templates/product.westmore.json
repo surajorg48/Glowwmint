@@ -1,0 +1,1191 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_mhcn3t": {
+          "type": "breadcrumbs",
+          "settings": {
+            "title_home": "Home",
+            "padding_top": 0,
+            "padding_top_mb": 0,
+            "padding_bottom": 0,
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "testimonial_images_dwVMnc": {
+          "type": "testimonial-images",
+          "disabled": true,
+          "settings": {
+            "image_size": 0.8,
+            "image_space": -18,
+            "hide_img_2": false,
+            "hide_img_3": false,
+            "hide_img_4": false,
+            "hide_img_5": false,
+            "text_block": "<p>★★★★★ Excellent 4.8</p>",
+            "text_size": 13,
+            "text_style": "body"
+          }
+        },
+        "2fead2d5-7a3f-49d9-bacf-1d813be9861e": {
+          "type": "review",
+          "settings": {
+            "lrw_text": "",
+            "text_size": 14,
+            "star_style": "star",
+            "star_size": 0.7,
+            "lrw_star_color": "#000000",
+            "lrw_star_color_disable": "#eeeeee",
+            "lrw_color": "#8EC9A8",
+            "margin_top": 15,
+            "margin_bottom": 10
+          }
+        },
+        "title_JizAxD": {
+          "type": "title",
+          "settings": {
+            "title_size": 28,
+            "title_height": 120,
+            "text_transform": "none"
+          }
+        },
+        "8f8d8903-27e7-4cac-99c4-ec1b60b7f309": {
+          "type": "fomo",
+          "settings": {
+            "fomo_text_before": "<strong>(x) people are looking at this!</strong>",
+            "text_style": "uppercase",
+            "text_size": 10,
+            "color_scheme": "background-1",
+            "fomo_border_activate": false,
+            "fomo_border": 0,
+            "fomo_border_color": "#8EC9A8",
+            "pill_color": "#000000",
+            "fomo_min": 8,
+            "fomo_max": 16,
+            "fomo_speed": 3,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "margin_top": 16,
+            "margin_bottom": 0
+          },
+          "disabled": true
+        },
+        "promo_iRay6a": {
+          "type": "promo",
+          "settings": {
+            "icon": "check_mark",
+            "icon_width": 20,
+            "content": "<p>Waterproof &amp; Transfer-Resistant Formula</p>",
+            "font_size": 90
+          }
+        },
+        "promo_H7CMnc": {
+          "type": "promo",
+          "settings": {
+            "icon": "star",
+            "icon_width": 20,
+            "content": "<p>Buildable, Natural-Looking Finish</p>",
+            "font_size": 90
+          }
+        },
+        "promo_MiFPrA": {
+          "type": "promo",
+          "settings": {
+            "icon": "heart",
+            "icon_width": 20,
+            "content": "<p>Includes Blend &amp; Blur Body Brush</p>",
+            "font_size": 90
+          }
+        },
+        "promo_EhjWkh": {
+          "type": "promo",
+          "settings": {
+            "icon": "leaf",
+            "icon_width": 20,
+            "content": "<p>7 Radiance Shades for Every Skin Tone</p>",
+            "font_size": 90
+          }
+        },
+        "auto_tabs_epeaKh": {
+          "type": "auto_tabs",
+          "disabled": true,
+          "settings": {
+            "tabs_color_scheme": "scheme-c8c05c75-1914-4148-9446-95aa92ade006",
+            "compact": false,
+            "auto_tab_heading": 13,
+            "padding_top": 16,
+            "padding_bottom": 16
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "price_style": "price",
+            "price_size": 20,
+            "badge_text_1": 13,
+            "price_first": false,
+            "badge_bg_1": "#d10000",
+            "badge_price_1": "#ffffff",
+            "price_size_2": 1,
+            "badge_price": "#8b8d8f",
+            "price_bold_2": false,
+            "sale_price_color": "#d50000",
+            "regular_price_color": "#212121",
+            "price_bold": true,
+            "badge_hide": false,
+            "taxes_hide": false,
+            "shipping_hide": false,
+            "padding_top": 4,
+            "padding_bottom": 4
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "label_style": "body",
+            "font_size": 14,
+            "font_style": "normal",
+            "swatchType": "color",
+            "optionName": "Color",
+            "swatchStyle": "round",
+            "swatchSize": 72,
+            "swatchHeight": 72,
+            "size_trigger": "Size",
+            "chart_id": "Size Chart",
+            "size_page": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {
+            "enable_quantity_discounts": false,
+            "headline": "BUNDLE & SAVE",
+            "txt_size_head_qb": 18,
+            "sub_headline": "This offer is for limited time only",
+            "txt_size_subhead_qb": 12,
+            "background_top_qb": "#ffffff",
+            "background_top_text_qb": "#212121",
+            "background_qb": "#ffffff",
+            "border_qb": "#000000",
+            "check_bg_qb": "#e9ecef",
+            "check_border_qb": "#000000",
+            "check_dot": "#000000",
+            "hover_bg_qb": "#ffffff",
+            "hover_border_qb": "#000000",
+            "badge_qb": "#000000",
+            "badge_qb_text": "#ffffff",
+            "compare_price": "#000000",
+            "qb_border_wd": 2,
+            "qb_border": 4,
+            "padding_top": 20,
+            "padding_bottom": 20,
+            "preselected": "option_1",
+            "display_badge": "none",
+            "badge_text": "Most Popular",
+            "option_1_quantity": 1,
+            "option_1_label": "",
+            "option_1_benefit": "",
+            "option_1_caption": "You save [amount]",
+            "option_1_discount_type": "none",
+            "option_1_percentage_off": 0,
+            "option_1_fixed_amount_off": "0",
+            "option_2_quantity": 2,
+            "option_2_label": "",
+            "option_2_benefit": "",
+            "option_2_caption": "Only [item_price] per Item",
+            "option_2_discount_type": "none",
+            "option_2_percentage_off": 0,
+            "option_2_fixed_amount_off": "0",
+            "option_3_quantity": 3,
+            "option_3_label": "",
+            "option_3_benefit": "",
+            "option_3_caption": "You save [amount]",
+            "option_3_discount_type": "none",
+            "option_3_percentage_off": 0,
+            "option_3_fixed_amount_off": "0",
+            "option_4_quantity": 4,
+            "option_4_label": "",
+            "option_4_benefit": "",
+            "option_4_caption": "You save [amount]",
+            "option_4_discount_type": "none",
+            "option_4_percentage_off": 0,
+            "option_4_fixed_amount_off": "0"
+          }
+        },
+        "description_7rxnqF": {
+          "type": "description",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_full_button": true,
+            "lm_main_button": "#1f1d24",
+            "lm_main_button_gr": "",
+            "lm_main_text": "#ffffff",
+            "lm_button_animation": "soft",
+            "show_gift_card_recipient": true,
+            "skip_cart": false,
+            "cart_text": ""
+          }
+        },
+        "image_JrdPyp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_7_0fc281b7-0521-49dd-8681-050fa5037274.png",
+            "image_size": 100,
+            "image_border": 0,
+            "img_position": "left",
+            "padding_top": 36,
+            "padding_bottom": 36
+          },
+          "disabled": true
+        },
+        "promo_slide_8CpDYK": {
+          "type": "promo-slide",
+          "disabled": true,
+          "settings": {
+            "block_heading": "Finally, no more hiding my legs.",
+            "text_1": "<p>I've had spider veins for years and this covers them completely. Blends in seconds and didn't budge at the beach. ★★★★★</p>",
+            "show_slide_2": true,
+            "block_heading_2": "Covered my tattoo for the wedding.",
+            "text_2": "<p>Two thin layers and my forearm tattoo was gone in the photos. Nothing transferred onto my dress.</p>",
+            "show_slide_3": true,
+            "block_heading_3": "Looks like real skin.",
+            "text_3": "<p>Not cakey at all – just an even, glowy finish. Bronze Radiance is a perfect match for me.</p>",
+            "color_scheme": "accent-2",
+            "slide_padding": 20,
+            "show_border": true,
+            "border_color": "#e4e4e4",
+            "slide_wrapper_radius": 6,
+            "slide_img_size": 60,
+            "slide_img_radius": 100,
+            "head_size": 12,
+            "text_size": 12,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "ad4a2bc2-8dd2-4105-9923-5bd7d66f77f3": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "color_scheme": "background-1",
+            "icon_font_size": 11,
+            "icon_1": "box",
+            "heading_1": "<strong>FREE SHIPPING WORLDWIDE</strong>",
+            "icon_2": "return",
+            "heading_2": "<strong>14 DAY RETURNS</strong>",
+            "icon_3": "chat_bubble",
+            "heading_3": "<strong>24/7 Customer Support</strong>"
+          }
+        },
+        "collapsible_tab_PgFrFG": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Description",
+            "icon": "star",
+            "content": "<p><strong>Experience flawless-looking skin in minutes.</strong></p><p>Because your body deserves the same flawless-looking finish as your face, Body Coverage Perfector delivers a luminous, even skin tone while concealing blemishes, bruises, scars, veins, and even tattoos – instantly. With seven shades to choose from and an effortlessly buildable formula, it offers incredible customizability to achieve everything from natural-looking full coverage to a radiant, bronzed glow.</p><p>Best of all, it looks and feels like skin, not heavy or cakey, with a super-silky, lightweight formula. And it is clinically shown to be waterproof, transfer-resistant, and last for days. Inspired by the Westmore Hollywood makeup legacy, it delivers pro-level performance designed for real life – so you can feel comfortable, confident, and completely yourself.</p><h3>The Artistry Within</h3><p>Exclusive Tri-Effects Technology that features treated pigments, along with a complex of crushed pearls, suspended in a flexible gel matrix that locks onto skin and stays in place once it sets.</p><h3>Crafted with Care</h3><p>Enhanced with Hyaluronic Acid and Vitamin E.</p><p>Get ready for worry-free coverage that moves with you, looks flawless, and gives you next-level confidence.</p><ul><li>Vegan</li><li>Paraben Free</li><li>Fragrance Free</li><li>Clinically Tested</li><li>Never Tested on Animals</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_howto": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "How to Use",
+            "icon": "clipboard",
+            "content": "<p><strong>Step 1: Prep</strong><br>Start with clean, dry, oil-free skin. If applying lotion, make sure it is oil-free. For best results, exfoliate and shave skin prior to application.</p><p><strong>Step 2: Apply</strong><br>Apply liberally onto the area you'd like to perfect. Using hands or a body brush, blend in an upward and outward motion. Allow 10 minutes to dry, then layer for more coverage.</p><p><strong>Step 3: Set</strong><br>Buff the area with a tissue, towel, or mitt until product no longer transfers. Allow 10 minutes to fully set before contact with clothing or bed sheets.</p><p><strong>Step 4: Pro Tips</strong><br>Use one layer for redness, uneven tone, and stretch marks. Two layers for acne, scarring, and hyperpigmentation. Three layers for veins, dark spots, and tattoos.</p><p>For hard-to-conceal areas, apply as concealer first, then blend a second layer over the entire area. To remove, use an oil-based cleanser.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_ingredients": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Ingredients",
+            "icon": "leaf",
+            "content": "<p>Water, Cyclopentasiloxane, Trimethylsiloxysilicate, Isododecane, Butylene Glycol, Caprylyl Methicone, Cyclohexasiloxane, Cetyl PEG/PPG-10/1 Dimethicone, VP/Eicosene Copolymer, Quaternium-90 Bentonite, Polypropylsilsesquioxane, Triethoxycaprylylsilane, Tocopherol, Ascorbyl Palmitate, Yeast Polysaccharides, Dimethicone, Polyhydroxystearic Acid, Sodium Chloride, Polyethylene, Acrylates/Dimethicone Copolymer, Magnesium Sulfate, Retinol, Polysorbate 20, Dimethicone/PEG-10/15 Crosspolymer, Caprylyl Glycol, 1,2-Hexanediol, o-Cymen-5-ol, Pentylene Glycol, Dipropylene Glycol, Propylene Carbonate, Alcohol, Lecithin, Tropolone, Sodium Citrate, Sodium Hydroxide, Sodium Hyaluronate, May contain (+/-) Mica, Aluminum Oxide, Titanium Dioxide, Iron Oxides, Tin Oxide</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_faq": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "FAQ",
+            "icon": "question_mark",
+            "content": "<p><strong>Is Body Coverage Perfector waterproof?</strong><br>Yes. Body Coverage Perfector is waterproof and sweatproof, so you can wear it at the beach or the pool and the coverage will not diminish or fade if you take a dip or sweat through the day.</p><p><strong>How long does Body Coverage last?</strong><br>If applied on exfoliated, oil-free skin, Body Coverage Perfector is designed for long-lasting, all-day wear. It is also transfer-resistant and waterproof, so it will last throughout the day even if you come into contact with water or sweat.</p><p><strong>How do I remove it?</strong><br>To remove Body Coverage Perfector, use any oil or oil-based cleanser.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_shades": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Shade Guide",
+            "icon": "lipstick",
+            "content": "<p>Choose the shade closest to your natural skin tone. Between two shades? Go one lighter for the most natural finish, or one deeper for a sun-kissed glow.</p><ul><li><strong>Fair Radiance</strong> – Fair skin tones</li><li><strong>Light Radiance</strong> – Fair to light skin tones</li><li><strong>Warm Radiance</strong> – Light to medium with warm undertones</li><li><strong>Natural Radiance</strong> – Medium skin with neutral undertones</li><li><strong>Golden Radiance</strong> – Medium to tan skin tones</li><li><strong>Bronze Radiance</strong> – Tan to deep skin tones</li><li><strong>Deep Radiance</strong> – Deep to rich skin tones</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_WqdnFY": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Shipping Policy",
+            "icon": "truck",
+            "content": "<p>Shipping takes around 14 business days. All orders include tracked shipping.</p>",
+            "page": ""
+          }
+        },
+        "d3e392fa-572e-4895-a7d3-dd12277627ff": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Return Policy",
+            "icon": "return",
+            "content": "<p>Your satisfaction is our priority. Return within 14 days with a money back guarantee. Contact us at <a href=\"mailto:support@glowwmint.in\">support@glowwmint.in</a> and we will walk you through it.</p>",
+            "page": ""
+          }
+        },
+        "eb02bfdc-836f-40fa-bc36-a93ccbb6f998": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Customer Service",
+            "icon": "chat_bubble",
+            "content": "<p>Need help? Our friendly team is just an email away.</p><p><a href=\"mailto:support@glowwmint.in\" target=\"_blank\" title=\"mailto:support@glowwmint.in\">support@glowwmint.in</a></p>",
+            "page": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "disabled": true,
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_mhcn3t",
+        "testimonial_images_dwVMnc",
+        "2fead2d5-7a3f-49d9-bacf-1d813be9861e",
+        "title_JizAxD",
+        "8f8d8903-27e7-4cac-99c4-ec1b60b7f309",
+        "promo_iRay6a",
+        "promo_H7CMnc",
+        "promo_MiFPrA",
+        "promo_EhjWkh",
+        "auto_tabs_epeaKh",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "description_7rxnqF",
+        "buy_buttons",
+        "image_JrdPyp",
+        "promo_slide_8CpDYK",
+        "ad4a2bc2-8dd2-4105-9923-5bd7d66f77f3",
+        "collapsible_tab_PgFrFG",
+        "collapsible_tab_howto",
+        "collapsible_tab_ingredients",
+        "collapsible_tab_faq",
+        "collapsible_tab_shades",
+        "collapsible_tab_WqdnFY",
+        "d3e392fa-572e-4895-a7d3-dd12277627ff",
+        "eb02bfdc-836f-40fa-bc36-a93ccbb6f998",
+        "share"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "show_feature_media": true,
+        "color_scheme": "",
+        "show_container": true,
+        "container_radius": 10,
+        "container_padding": 30,
+        "container_color": "#ffffff",
+        "container_border_color": "#D8EFE2",
+        "container_text": "",
+        "container_text_bg": "#212121",
+        "container_text_txt": "#ffffff",
+        "show_container_mb": true,
+        "container_padding_mb": 20,
+        "container_radius_mb": 8,
+        "container_color_mb": "#ffffff",
+        "container_border_color_mb": "#D8EFE2",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail",
+        "thumbnail_size": 70,
+        "thumbnail_radius": 4,
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "show",
+        "show_full_image": true,
+        "first_image_size": 100,
+        "second_image_size": 0,
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "padding_top": 8,
+        "padding_bottom": 76,
+        "padding_top_mb": 0,
+        "padding_bottom_mb": 36
+      }
+    },
+    "sshop_video_quick_shop_MmtAUM": {
+      "type": "sshop-video-quick-shop",
+      "blocks": {
+        "clip_JqKJNU": {
+          "type": "clip",
+          "settings": {
+            "show_card": true,
+            "direct_video_url": "https://shopselvori.com/cdn/shop/videos/c/vp/4bf266d306c345d1b3d582fbe20154c6/4bf266d306c345d1b3d582fbe20154c6.HD-720p-1.6Mbps-101688152.mp4?v=0",
+            "poster_url": "https://shopselvori.com/cdn/shop/files/preview_images/4bf266d306c345d1b3d582fbe20154c6.thumbnail.0000000000.jpg?v=1794916313&width=720",
+            "clip_url": "",
+            "product": "selvorei-westmore-beauty-body-coverage",
+            "box_eyebrow": "Product clip",
+            "box_text": ""
+          }
+        },
+        "clip_h8eacb": {
+          "type": "clip",
+          "settings": {
+            "show_card": true,
+            "direct_video_url": "https://shopselvori.com/cdn/shop/videos/c/vp/b425a9bece664bccb4875b55288923c2/b425a9bece664bccb4875b55288923c2.HD-720p-1.6Mbps-101688150.mp4?v=0",
+            "poster_url": "https://shopselvori.com/cdn/shop/files/preview_images/b425a9bece664bccb4875b55288923c2.thumbnail.0000000000.jpg?v=1794916302&width=720",
+            "clip_url": "",
+            "product": "selvorei-westmore-beauty-body-coverage",
+            "box_eyebrow": "Product clip",
+            "box_text": ""
+          }
+        },
+        "clip_GK8m3L": {
+          "type": "clip",
+          "settings": {
+            "show_card": true,
+            "direct_video_url": "https://shopselvori.com/cdn/shop/videos/c/vp/ef1f30901896447596a337889cb93b8b/ef1f30901896447596a337889cb93b8b.HD-720p-1.6Mbps-101688149.mp4?v=0",
+            "poster_url": "https://shopselvori.com/cdn/shop/files/preview_images/ef1f30901896447596a337889cb93b8b.thumbnail.0000000000.jpg?v=1794916315&width=720",
+            "clip_url": "",
+            "product": "selvorei-westmore-beauty-body-coverage",
+            "box_eyebrow": "Product clip",
+            "box_text": ""
+          }
+        },
+        "clip_V4EXy6": {
+          "type": "clip",
+          "settings": {
+            "show_card": true,
+            "direct_video_url": "https://shopselvori.com/cdn/shop/videos/c/vp/f9f4bb1f8fb4437a85036b38ac916f1d/f9f4bb1f8fb4437a85036b38ac916f1d.HD-1080p-2.5Mbps-101688151.mp4?v=0",
+            "poster_url": "https://shopselvori.com/cdn/shop/files/preview_images/f9f4bb1f8fb4437a85036b38ac916f1d.thumbnail.0000000000.jpg?v=1794916338&width=720",
+            "clip_url": "",
+            "product": "selvorei-westmore-beauty-body-coverage",
+            "box_eyebrow": "Product clip",
+            "box_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "clip_JqKJNU",
+        "clip_h8eacb",
+        "clip_GK8m3L",
+        "clip_V4EXy6"
+      ],
+      "name": "SShop:Video Quick Shop",
+      "settings": {
+        "show_head": true,
+        "eyebrow": "",
+        "headline": "See the Body Coverage Perfector in action",
+        "subhead": "Watch the texture, application, and finish up close.",
+        "head_align": "center",
+        "font_head": "assistant_n7",
+        "head_size": 42,
+        "head_size_mobile": 28,
+        "per_view": 4,
+        "per_view_mobile": 1.2,
+        "card_gap": 16,
+        "card_aspect": "9 / 16",
+        "card_radius": 14,
+        "show_arrows": true,
+        "arrow_size": 40,
+        "arrow_size_mobile": 34,
+        "arrow_bg": "#FFFFFF",
+        "arrow_ink": "#15522F",
+        "autoplay": false,
+        "show_sound": true,
+        "show_play": true,
+        "show_duration": false,
+        "buy_layout": "bleed",
+        "atc_label": "Add to cart",
+        "added_label": "Added",
+        "sold_label": "Sold out",
+        "canvas_clear": false,
+        "canvas_color": "#F4FAF6",
+        "text_color": "#15522F",
+        "accent_color": "#8EC9A8",
+        "button_bg": "#15522F",
+        "button_ink": "#FFFFFF",
+        "line_color": "#F0D9DD",
+        "width_mode": "standard",
+        "pad_inline": 24,
+        "pad_top": 48,
+        "pad_bottom": 48,
+        "sshop_font_source": "theme",
+        "sshop_heading_font": "assistant_n4",
+        "sshop_body_font": "assistant_n4"
+      }
+    },
+    "seo_content_pdp": {
+      "type": "seo-content",
+      "settings": {
+        "use_h1": false,
+        "heading": "Westmore Beauty Body Coverage for even, confident skin",
+        "heading_size": "h2",
+        "subheading": "Waterproof body makeup that covers tattoos, scars, and discoloration",
+        "text": "<p>GlowwMint Westmore Beauty Body Coverage helps even skin tone with waterproof, transfer-resistant coverage for tattoos, scars, and discoloration. Pair it with our skincare blog for shade tips, how-to guides, and K-beauty routines we publish regularly.</p>",
+        "button_label": "Read the blog",
+        "button_link": "shopify://blogs/news",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "padding_top": 28,
+        "padding_bottom": 28
+      },
+      "disabled": true
+    },
+    "ebd38537-357b-4b9d-94d3-8480c1f8694b": {
+      "type": "random-number",
+      "settings": {
+        "layout": "full_bleed",
+        "color_scheme": "background-2",
+        "pill_color": "#8EC9A8",
+        "fomo_border": 6,
+        "fomo_border_color": "#D8EFE2",
+        "fomo_min": 8,
+        "fomo_max": 16,
+        "fomo_speed": 3,
+        "fomo_text_before": "<strong>[Limited stock]  </strong>",
+        "number_bold": true,
+        "fomo_text_after": "people are checking out right now",
+        "text_alignment": "center",
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "margin_top": 0,
+        "margin_bottom": 0
+      },
+      "disabled": true
+    },
+    "orca_dual_landing": {
+      "type": "orca-dual-landing",
+      "settings": {
+        "force_show": false,
+        "hide_desktop_banners_on_mobile": true,
+        "show_hero": true,
+        "show_stats": true,
+        "show_highlights": true,
+        "show_story": true,
+        "show_routine": true,
+        "show_comparison": true,
+        "show_faq": true,
+        "show_cta": true
+      },
+      "disabled": true
+    },
+    "iwt_why_love_it": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_why": {
+          "type": "caption",
+          "settings": {
+            "caption": "WATERPROOF BODY COVERAGE",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading_why": {
+          "type": "heading",
+          "settings": {
+            "heading": "Cover What You Want. Reveal Smooth, Even-Looking Skin.",
+            "heading_size": "h1"
+          }
+        },
+        "text_why": {
+          "type": "text",
+          "settings": {
+            "text": "<p>From everyday uneven tone to tattoos, scars, stretch marks, spider veins, and bruises, Body Coverage Perfector delivers flexible, buildable coverage designed to look like smooth, radiant skin—never heavy or cakey.</p><ul><li><strong>Waterproof &amp; Sweat-Resistant:</strong> Sets into a flexible, smudge-resistant veil built for warm weather, humidity, and long days.</li><li><strong>Transfer-Resistant Wear:</strong> Once set for 2–3 minutes, the finish stays put without rubbing off onto clothing or fabrics.</li><li><strong>Buildable Coverage Control:</strong> Sheer it out for a soft skin-perfecting glow, or layer lightly over darker tattoos and marks.</li><li><strong>Skin-Conditioning Comfort:</strong> Enhanced with hyaluronic acid and vitamin E so skin stays comfortable and luminous from morning to night.</li></ul><p>Pair with your closest Radiance shade below for a seamless, natural match across legs, arms, shoulders, and décolletage.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_why": {
+          "type": "button",
+          "settings": {
+            "button_label": "Find Your Shade",
+            "button_link": "#MainContent",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "caption_why",
+        "heading_why",
+        "text_why",
+        "button_why"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "",
+        "desktop_image_asset": "westmore-coverage-guide.jpg",
+        "mobile_image_asset": "",
+        "height": "adapt",
+        "desktop_image_width": "small",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "shade_guide": {
+      "type": "shade-guide",
+      "blocks": {
+        "shade_fair": {
+          "type": "shade",
+          "settings": {
+            "shade_name": "Fair Radiance",
+            "shade_color": "#f6ddc8",
+            "description": "Fair skin tones",
+            "badge": ""
+          }
+        },
+        "shade_light": {
+          "type": "shade",
+          "settings": {
+            "shade_name": "Light Radiance",
+            "shade_color": "#f0d4bd",
+            "description": "Fair to light skin tones",
+            "badge": ""
+          }
+        },
+        "shade_warm": {
+          "type": "shade",
+          "settings": {
+            "shade_name": "Warm Radiance",
+            "shade_color": "#e3bb97",
+            "description": "Light to medium, warm undertones",
+            "badge": ""
+          }
+        },
+        "shade_natural": {
+          "type": "shade",
+          "settings": {
+            "shade_name": "Natural Radiance",
+            "shade_color": "#d7ae88",
+            "description": "Medium skin, neutral undertones",
+            "badge": ""
+          }
+        },
+        "shade_golden": {
+          "type": "shade",
+          "settings": {
+            "shade_name": "Golden Radiance",
+            "shade_color": "#d4a172",
+            "description": "Medium to tan skin tones",
+            "badge": "Most popular"
+          }
+        },
+        "shade_bronze": {
+          "type": "shade",
+          "settings": {
+            "shade_name": "Bronze Radiance",
+            "shade_color": "#b8825a",
+            "description": "Tan to deep skin tones",
+            "badge": ""
+          }
+        },
+        "shade_deep": {
+          "type": "shade",
+          "settings": {
+            "shade_name": "Deep radiance",
+            "shade_color": "#8a5a3b",
+            "description": "Deep to rich skin tones",
+            "badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "shade_fair",
+        "shade_light",
+        "shade_warm",
+        "shade_natural",
+        "shade_golden",
+        "shade_bronze",
+        "shade_deep"
+      ],
+      "settings": {
+        "caption": "Seven Radiance Shades",
+        "heading": "Find Your Perfect Match",
+        "heading_size": "h1",
+        "text": "<p>Buildable coverage that melts into your natural skin tone. Tap a shade to select it.</p>",
+        "option_name": "Color",
+        "accent_color": "#15522F",
+        "color_scheme": "accent-2",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "iwt_how_to_use": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_how": {
+          "type": "caption",
+          "settings": {
+            "caption": "How to Use",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading_how": {
+          "type": "heading",
+          "settings": {
+            "heading": "Four Steps to Flawless Skin",
+            "heading_size": "h1"
+          }
+        },
+        "text_how": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Start with clean, dry, oil-free skin, then blend, set, and go.</p><ol><li><strong>Prep</strong> – clean, dry, oil-free skin. Exfoliate and shave first for best results.</li><li><strong>Apply</strong> – blend upward and outward with hands or a body brush. Wait 10 minutes, then layer.</li><li><strong>Set</strong> – buff with a tissue, towel, or mitt until it no longer transfers. Wait 10 minutes before clothes or sheets.</li><li><strong>Pro tips</strong> – one layer for redness and stretch marks, two for scarring, three for veins, dark spots, and tattoos. Remove with an oil-based cleanser.</li></ol>",
+            "text_style": "body"
+          }
+        },
+        "button_how": {
+          "type": "button",
+          "settings": {
+            "button_label": "Get Yours Now",
+            "button_link": "shopify://products/selvorei-westmore-beauty-body-coverage",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "caption_how",
+        "heading_how",
+        "text_how",
+        "button_how"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "",
+        "desktop_image_asset": "7481ef02-5c7c-4b0f-b5bf-ca82ed8ac893.png",
+        "mobile_image_asset": "",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "background-1",
+        "color_scheme": "background-1",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "iwt_confidence": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_conf": {
+          "type": "caption",
+          "settings": {
+            "caption": "COMPLETE KIT & 3-MINUTE ROUTINE",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading_conf": {
+          "type": "heading",
+          "settings": {
+            "heading": "Everything You Need for a Flawless, Even Finish",
+            "heading_size": "h1"
+          }
+        },
+        "text_conf": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every order includes the full-size <strong>103 mL / 3.5 fl. oz. Body Coverage Perfector</strong> plus the high-density <strong>Blend &amp; Blur Body Brush</strong> for streak-free buffing in minutes.</p><ul><li><strong>Step 1 — Prep Clean, Dry Skin:</strong> Start with clean skin free of heavy oils or lotions so pigments bond evenly.</li><li><strong>Step 2 — Dot &amp; Buff Outward:</strong> Apply small dots directly onto target areas and sweep outward using the kabuki brush.</li><li><strong>Step 3 — Build Where Needed:</strong> For tattoos, veins, or darker marks, tap on a second thin layer and feather the edges.</li><li><strong>Step 4 — Set Before Dressing:</strong> Allow 2–3 minutes to set completely. At the end of the day, remove easily with warm water, soap, and a washcloth.</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "button_conf": {
+          "type": "button",
+          "settings": {
+            "button_label": "Choose Your Shade",
+            "button_link": "#MainContent",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "caption_conf",
+        "heading_conf",
+        "text_conf",
+        "button_conf"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "",
+        "desktop_image_asset": "landing-packing-list.jpg",
+        "mobile_image_asset": "",
+        "height": "adapt",
+        "desktop_image_width": "small",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_F7XVjH": {
+      "type": "image-banner",
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "",
+        "desktop_image_asset": "westmore-difference.jpg",
+        "mobile_image_asset": "",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": false
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "faq_water": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is Body Coverage Perfector waterproof?",
+            "icon": "question_mark",
+            "row_content": "<p>Yes. Body Coverage Perfector is waterproof and sweatproof, so you can wear it at the beach or the pool and the coverage will not diminish or fade if you take a dip or sweat through the day.</p>",
+            "page": ""
+          }
+        },
+        "faq_last": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does Body Coverage last?",
+            "icon": "question_mark",
+            "row_content": "<p>If applied on exfoliated, oil-free skin, Body Coverage Perfector is designed for long-lasting, all-day wear. It is also transfer-resistant and waterproof, so it will last throughout the day even if you come into contact with water or sweat.</p>",
+            "page": ""
+          }
+        },
+        "faq_remove": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I remove it?",
+            "icon": "question_mark",
+            "row_content": "<p>To remove Body Coverage Perfector, use any oil or oil-based cleanser.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "faq_water",
+        "faq_last",
+        "faq_remove"
+      ],
+      "settings": {
+        "caption": "Got Questions?",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "row",
+        "color_scheme": "background-1",
+        "container_color_scheme": "background-2",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "product_reviews": {
+      "type": "product-reviews",
+      "blocks": {
+        "review_brenda": {
+          "type": "review",
+          "settings": {
+            "author": "Brenda K.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "I have used it for",
+            "body": "I have used it for years to cover up broken blood vessels on my feet and ankles. Covers beautifully. I also use it on the back of my hands to hide imperfections. Can not imagine not having it in my arsenal of wonderful \"things\"",
+            "date": "06/08/26"
+          }
+        },
+        "review_lisa": {
+          "type": "review",
+          "settings": {
+            "author": "Lisa D.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "I love this product easy",
+            "body": "I love this product easy to use no streaks",
+            "date": "06/08/26"
+          }
+        },
+        "review_maria": {
+          "type": "review",
+          "settings": {
+            "author": "Maria S.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "Covered my tattoo",
+            "body": "Two thin layers and the tattoo on my forearm was gone in photos. Nothing transferred onto my dress.",
+            "date": "05/22/26"
+          }
+        },
+        "review_joan": {
+          "type": "review",
+          "settings": {
+            "author": "Joan P.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "Looks like real skin",
+            "body": "Not cakey at all. Just an even finish. Golden Radiance is a close match and it stayed put through a humid afternoon.",
+            "date": "05/14/26"
+          }
+        },
+        "review_anne": {
+          "type": "review",
+          "settings": {
+            "author": "Anne R.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "Spider veins finally covered",
+            "body": "I have had spider veins for years and this covers them on my legs. It blends in seconds and did not budge at the beach.",
+            "date": "04/30/26"
+          }
+        },
+        "review_kelly": {
+          "type": "review",
+          "settings": {
+            "author": "Kelly T.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "Worth it for events",
+            "body": "I use it on my chest and shoulders before weddings. The coverage is buildable and it still looks like my skin.",
+            "date": "04/18/26"
+          }
+        },
+        "review_nina": {
+          "type": "review",
+          "settings": {
+            "author": "Nina H.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "No transfer on clothes",
+            "body": "I was nervous it would rub off on a white dress. Once it set, it stayed on my skin and off the fabric.",
+            "date": "03/27/26"
+          }
+        },
+        "review_rachel": {
+          "type": "review",
+          "settings": {
+            "author": "Rachel B.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 4,
+            "title": "Shade match took one try",
+            "body": "I started with Light Radiance and it was a touch pale. Natural Radiance blended in and looked even all day.",
+            "date": "03/09/26"
+          }
+        },
+        "review_susan": {
+          "type": "review",
+          "settings": {
+            "author": "Susan W.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "Hands and neck too",
+            "body": "I use a little on the back of my hands and along my neck. It sheers out so it does not look painted on.",
+            "date": "02/21/26"
+          }
+        },
+        "review_diane": {
+          "type": "review",
+          "settings": {
+            "author": "Diane C.",
+            "show_flag": true,
+            "verified": true,
+            "rating": 5,
+            "title": "Stays through a long day",
+            "body": "Put it on in the morning for a family event and it still looked smooth at dinner. Easy to remove with a balm.",
+            "date": "02/02/26"
+          }
+        }
+      },
+      "block_order": [
+        "review_brenda",
+        "review_lisa",
+        "review_maria",
+        "review_joan",
+        "review_anne",
+        "review_kelly",
+        "review_nina",
+        "review_rachel",
+        "review_susan",
+        "review_diane"
+      ],
+      "settings": {
+        "featured_quote": "",
+        "per_page": 2,
+        "background": "#ffffff",
+        "padding_top": 28,
+        "padding_bottom": 64
+      },
+      "disabled": true
+    },
+    "bundlex_complete_set": {
+      "type": "bundlex-complete-set",
+      "disabled": true,
+      "settings": {
+        "heading": "Complete the set & save",
+        "heading_size": "h2",
+        "subheading": "Add Westmore Beauty and Dr. Melaxin together.",
+        "button_label": "Add both to cart",
+        "color_scheme": "background-1",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "collection_text_alignment": "left",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "image_no_crop": true,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_desc": true,
+        "quick_desc_legth": 90,
+        "quick_desc_size": 13,
+        "enable_quick_add": false,
+        "show_secondary_add": false,
+        "show_scroll_tags": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "41eff030-bfe6-4439-9af3-bc24e7cb0559": {
+      "type": "custom-fonts",
+      "blocks": {
+        "abd19213-10d7-45b5-b8e0-532450e7ddab": {
+          "type": "image",
+          "settings": {
+            "name": "customfont",
+            "custom_font_weight": "none",
+            "custom_font_style": "none",
+            "custom_font_url": "",
+            "apply_h1": true,
+            "apply_h2": true,
+            "apply_h3": true,
+            "apply_h4": true,
+            "apply_h5": true,
+            "apply_h6": true,
+            "apply_span": true,
+            "apply_p": true,
+            "apply_custom": ""
+          }
+        }
+      },
+      "block_order": [
+        "abd19213-10d7-45b5-b8e0-532450e7ddab"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable": true
+      }
+    },
+    "glow_cta": {
+      "type": "glow-cta",
+      "settings": {
+        "eyebrow": "7 Buildable Radiance Shades",
+        "heading": "Ready for Smooth, Confident Skin?",
+        "text": "<p>Select your closest shade at the top of the page. Includes the 103 mL Body Coverage Perfector and Blend &amp; Blur Body Brush.</p>",
+        "button_label": "Add to cart",
+        "variant_button_label": "Choose Your Shade",
+        "reassurance": "Secure checkout · Quality-checked orders · Tracked delivery",
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "iwt_why_love_it",
+    "shade_guide",
+    "sshop_video_quick_shop_MmtAUM",
+    "iwt_confidence",
+    "image_banner_F7XVjH",
+    "faq",
+    "glow_cta",
+    "seo_content_pdp",
+    "ebd38537-357b-4b9d-94d3-8480c1f8694b",
+    "orca_dual_landing",
+    "iwt_how_to_use",
+    "product_reviews",
+    "bundlex_complete_set",
+    "related-products",
+    "41eff030-bfe6-4439-9af3-bc24e7cb0559"
+  ]
+}

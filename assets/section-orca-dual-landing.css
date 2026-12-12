@@ -1,0 +1,509 @@
+/*
+ * Orca Dual Landing Page - Mobile-First Responsive Stylesheet
+ * Store: GlowwMint (glowwmint.in)
+ */
+
+/* Desktop Display Control: Hide mobile landing on desktop */
+@media screen and (min-width: 750px) {
+  .orca-dual-landing-mobile {
+    display: none !important;
+  }
+}
+
+/* Mobile Display Control: Show mobile landing on screens < 750px */
+@media screen and (max-width: 749px) {
+  .orca-dual-landing-desktop {
+    display: none !important;
+  }
+
+  .orca-dual-landing-mobile {
+    display: block !important;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: inherit;
+    padding-bottom: 32px;
+  }
+
+  /* When mobile landing is active, hide bulky legacy desktop banners on mobile */
+  .orca-hide-desktop-banners-on-mobile ~ .shopify-section:has(.banner),
+  .orca-hide-desktop-banners-on-mobile ~ .shopify-section [id*="image_banner_"],
+  .orca-hide-desktop-banners-on-mobile ~ .shopify-section [id*="image_with_text_"] {
+    display: none !important;
+  }
+}
+
+/* Container */
+.orca-mob-container {
+  padding: 0 16px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Hero Card */
+.orca-mob-hero {
+  margin-top: 12px;
+  margin-bottom: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(21, 82, 47, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(21, 82, 47, 0.04);
+}
+
+.orca-mob-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #f7f7f7;
+  overflow: hidden;
+}
+
+.orca-mob-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.orca-mob-hero-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #15522F;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.orca-mob-hero-content {
+  padding: 16px 18px 20px;
+}
+
+.orca-mob-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #15522F;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.orca-mob-hero-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #15522F;
+  margin: 0 0 8px;
+}
+
+.orca-mob-hero-subtitle {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(21, 82, 47, 0.78);
+  margin: 0;
+}
+
+/* Results Stats Bar */
+.orca-mob-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.orca-mob-stat-box {
+  background: #ffffff;
+  border: 1px solid rgba(21, 82, 47, 0.12);
+  border-radius: 14px;
+  padding: 12px 6px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(21, 82, 47, 0.03);
+}
+
+.orca-mob-stat-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #15522F;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.orca-mob-stat-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(21, 82, 47, 0.65);
+  line-height: 1.25;
+}
+
+/* Feature Highlights */
+.orca-mob-section-head {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.orca-mob-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #15522F;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+
+.orca-mob-section-desc {
+  font-size: 13px;
+  color: #636e72;
+  margin: 0;
+}
+
+.orca-mob-highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.orca-mob-highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(21, 82, 47, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.orca-mob-highlight-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #D8EFE2;
+  color: #15522F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orca-mob-highlight-info {
+  flex: 1;
+}
+
+.orca-mob-highlight-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #15522F;
+  margin: 0 0 3px;
+}
+
+.orca-mob-highlight-desc {
+  font-size: 12.5px;
+  color: rgba(21, 82, 47, 0.78);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Visual Story Cards */
+.orca-mob-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.orca-mob-story-card {
+  background: #ffffff;
+  border: 1px solid rgba(21, 82, 47, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.orca-mob-story-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: rgba(216, 239, 226, 0.2);
+  overflow: hidden;
+}
+
+.orca-mob-story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.orca-mob-story-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  color: #15522F;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.orca-mob-story-body {
+  padding: 16px;
+}
+
+.orca-mob-story-heading {
+  font-size: 16px;
+  font-weight: 800;
+  color: #15522F;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+
+.orca-mob-story-text {
+  font-size: 13px;
+  color: rgba(21, 82, 47, 0.78);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Quick Routine Steps */
+.orca-mob-routine-container {
+  background: #ffffff;
+  border: 1px solid rgba(21, 82, 47, 0.12);
+  border-radius: 16px;
+  padding: 18px 16px;
+  margin-bottom: 28px;
+}
+
+.orca-mob-routine-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.orca-mob-routine-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.orca-mob-step-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #15522F;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.orca-mob-step-info {
+  flex: 1;
+}
+
+.orca-mob-step-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #15522F;
+  margin: 0 0 2px;
+}
+
+.orca-mob-step-desc {
+  font-size: 12.5px;
+  color: #636e72;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Comparison Card */
+.orca-mob-comparison {
+  background: #ffffff;
+  border: 1px solid rgba(21, 82, 47, 0.12);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 10px rgba(21, 82, 47, 0.03);
+}
+
+.orca-mob-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.orca-mob-comparison-table th {
+  padding: 8px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 1.5px solid rgba(21, 82, 47, 0.12);
+}
+
+.orca-mob-comparison-table th:first-child {
+  text-align: left;
+}
+
+.orca-mob-comparison-table th.orca-us {
+  color: #15522F;
+  background: rgba(216, 239, 226, 0.25);
+  border-radius: 8px 8px 0 0;
+}
+
+.orca-mob-comparison-table td {
+  padding: 10px 6px;
+  font-size: 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(216, 239, 226, 0.2);
+}
+
+.orca-mob-comparison-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: #2d3436;
+}
+
+.orca-mob-comparison-table td.orca-us {
+  background: rgba(216, 239, 226, 0.12);
+}
+
+.orca-mob-check {
+  color: #15522F;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.orca-mob-cross {
+  color: #d1d5db;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* Touch FAQ Accordion */
+.orca-mob-faq {
+  margin-bottom: 30px;
+}
+
+.orca-mob-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.orca-mob-faq-item {
+  background: #ffffff;
+  border: 1px solid rgba(21, 82, 47, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.orca-mob-faq-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #15522F;
+  user-select: none;
+  list-style: none;
+}
+
+.orca-mob-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.orca-mob-faq-icon {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(21, 82, 47, 0.65);
+  transition: transform 0.2s ease;
+}
+
+.orca-mob-faq-item[open] .orca-mob-faq-icon {
+  transform: rotate(45deg);
+  color: #15522F;
+}
+
+.orca-mob-faq-content {
+  padding: 0 14px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(21, 82, 47, 0.78);
+}
+
+.orca-mob-faq-content a {
+  color: #15522F;
+  text-decoration: underline;
+}
+
+/* Quick Jump CTA */
+.orca-mob-cta-box {
+  background: #15522F;
+  border-radius: 18px;
+  padding: 22px 18px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(21, 82, 47, 0.18);
+  margin-bottom: 12px;
+}
+
+.orca-mob-cta-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #ffffff;
+}
+
+.orca-mob-cta-sub {
+  font-size: 12px;
+  color: #D8EFE2;
+  margin: 0 0 16px;
+}
+
+.orca-mob-cta-btn {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  color: #15522F;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.orca-mob-cta-btn:active {
+  transform: scale(0.98);
+  background: rgba(216, 239, 226, 0.2);
+}
+
+/* SVG icons helper */
+.orca-svg-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}

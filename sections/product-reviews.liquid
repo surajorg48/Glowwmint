@@ -1,0 +1,359 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .pdp-reviews-{{ section.id }} {
+    background: {{ section.settings.background }};
+    color: #1a1a1a;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__inner {
+    max-width: 108rem;
+    margin: 0 auto;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__feature {
+    margin: 0 auto 3.2rem;
+    max-width: 72rem;
+    text-align: center;
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__item {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr) auto;
+    gap: 2.4rem 3.2rem;
+    padding: 2.8rem 0;
+    border-top: 1px solid #e6e6e6;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__item[hidden] {
+    display: none;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__name {
+    margin: 0 0 0.6rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__name {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__flag {
+    display: block;
+    flex: 0 0 auto;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__verified {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #6b6b6b;
+    font-size: 1.25rem;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__check {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #1f1d24;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__headline {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin: 0 0 0.8rem;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__stars {
+    color: #1a1a1a;
+    letter-spacing: 0.12em;
+    font-size: 1.35rem;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__title {
+    margin: 0;
+    font-size: 1.55rem;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__body {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: #2a2a2a;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__date {
+    margin: 0;
+    color: #8a8a8a;
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 2.8rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__pager button {
+    min-width: 3.2rem;
+    height: 3.2rem;
+    padding: 0 0.6rem;
+    border: 0;
+    background: transparent;
+    color: #1a1a1a;
+    font-size: 1.45rem;
+    cursor: pointer;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__pager button[aria-current="page"] {
+    background: #1c1a4a;
+    color: #fff;
+  }
+  .pdp-reviews-{{ section.id }} .pdp-reviews__pager button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  @media screen and (max-width: 749px) {
+    .pdp-reviews-{{ section.id }} .pdp-reviews__item {
+      grid-template-columns: 1fr auto;
+      gap: 0.8rem 1.2rem;
+    }
+    .pdp-reviews-{{ section.id }} .pdp-reviews__who {
+      grid-column: 1;
+    }
+    .pdp-reviews-{{ section.id }} .pdp-reviews__date {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .pdp-reviews-{{ section.id }} .pdp-reviews__main {
+      grid-column: 1 / -1;
+    }
+    .pdp-reviews-{{ section.id }} .pdp-reviews__feature {
+      font-size: 1.45rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="pdp-reviews-{{ section.id }} section-{{ section.id }}-padding">
+  <div class="page-width">
+    <div class="pdp-reviews__inner" data-reviews-root data-per-page="{{ section.settings.per_page }}">
+      {%- if section.settings.featured_quote != blank -%}
+        <p class="pdp-reviews__feature">{{ section.settings.featured_quote | escape }}</p>
+      {%- endif -%}
+
+      <div class="pdp-reviews__list">
+        {%- for block in section.blocks -%}
+          <article class="pdp-reviews__item" data-review {{ block.shopify_attributes }}>
+            <div class="pdp-reviews__who">
+              <p class="pdp-reviews__name">
+                {{ block.settings.author | escape }}
+                {%- if block.settings.show_flag -%}
+                  <svg class="pdp-reviews__flag" viewBox="0 0 19 10" width="18" height="10" aria-hidden="true" focusable="false">
+                    <rect width="19" height="10" fill="#b22234"/>
+                    <rect y="1" width="19" height="1" fill="#fff"/>
+                    <rect y="3" width="19" height="1" fill="#fff"/>
+                    <rect y="5" width="19" height="1" fill="#fff"/>
+                    <rect y="7" width="19" height="1" fill="#fff"/>
+                    <rect y="9" width="19" height="1" fill="#fff"/>
+                    <rect width="8" height="5.5" fill="#3c3b6e"/>
+                  </svg>
+                {%- endif -%}
+              </p>
+              {%- if block.settings.verified -%}
+                <p class="pdp-reviews__verified"><span class="pdp-reviews__check" aria-hidden="true">✓</span> Verified Buyer</p>
+              {%- endif -%}
+            </div>
+            <div class="pdp-reviews__main">
+              <div class="pdp-reviews__headline">
+                <span class="pdp-reviews__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+                  {%- for i in (1..5) -%}
+                    {%- if i <= block.settings.rating -%}★{%- else -%}☆{%- endif -%}
+                  {%- endfor -%}
+                </span>
+                {%- if block.settings.title != blank -%}
+                  <p class="pdp-reviews__title">{{ block.settings.title | escape }}</p>
+                {%- endif -%}
+              </div>
+              {%- if block.settings.body != blank -%}
+                <p class="pdp-reviews__body">{{ block.settings.body | escape }}</p>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.date != blank -%}
+              <p class="pdp-reviews__date">{{ block.settings.date | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+
+      <ul class="pdp-reviews__pager" data-reviews-pager hidden></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.pdp-reviews-{{ section.id }} [data-reviews-root]');
+    if (!root) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-review]'));
+    var pager = root.querySelector('[data-reviews-pager]');
+    var perPage = parseInt(root.getAttribute('data-per-page'), 10) || 2;
+    var page = 1;
+    var pageCount = Math.max(1, Math.ceil(items.length / perPage));
+
+    function show(nextPage) {
+      page = nextPage;
+      items.forEach(function (item, index) {
+        var itemPage = Math.floor(index / perPage) + 1;
+        if (itemPage === page) item.removeAttribute('hidden');
+        else item.setAttribute('hidden', '');
+      });
+      if (pageCount < 2) {
+        pager.setAttribute('hidden', '');
+        return;
+      }
+      pager.removeAttribute('hidden');
+      pager.innerHTML = '';
+      if (page > 1) pager.appendChild(button('‹', page - 1, false));
+      for (var i = 1; i <= pageCount; i++) pager.appendChild(button(String(i), i, i === page));
+      if (page < pageCount) pager.appendChild(button('›', page + 1, false));
+    }
+
+    function button(label, target, current) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      if (current) btn.setAttribute('aria-current', 'page');
+      btn.addEventListener('click', function () {
+        show(target);
+      });
+      li.appendChild(btn);
+      return li;
+    }
+
+    show(1);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "featured_quote",
+      "label": "Featured quote",
+      "default": "I love this stuff. The coverage is perfect and you can layer if you need to. The value is great."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Reviews per page",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Name",
+          "default": "Alex M."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_flag",
+          "label": "Show US flag",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Stars",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Coverage that stays"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Review",
+          "default": "Blends in quickly and still looks like skin."
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date",
+          "default": "06/08/26"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product reviews"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "blocks": {
+        "featured_collection_korean_beauty": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "korean-beauty",
+            "title": "Korean Beauty"
+          }
+        },
+        "featured_collection_cosmetics": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "cosmetics",
+            "title": "Cosmetics"
+          }
+        },
+        "featured_collection_skincare": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "skincare",
+            "title": "Skincare"
+          }
+        },
+        "featured_collection_cleansers_toners": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "cleansers-toners",
+            "title": "Cleansers & Toners"
+          }
+        },
+        "featured_collection_creams_moisturizers": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "creams-moisturizers",
+            "title": "Creams & Moisturizers"
+          }
+        },
+        "featured_collection_sun_protection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "sun-protection",
+            "title": "Sun Protection"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_korean_beauty",
+        "featured_collection_cosmetics",
+        "featured_collection_skincare",
+        "featured_collection_cleansers_toners",
+        "featured_collection_creams_moisturizers",
+        "featured_collection_sun_protection"
+      ],
+      "settings": {
+        "eyebrow": "Shop by category",
+        "title": "Our Collections",
+        "description": "Discover our curated Korean Beauty, Cosmetics, and clinical Skincare essentials.",
+        "heading_size": "h1",
+        "columns_desktop": 3,
+        "color_scheme": "background-1",
+        "gradient_from": "#D8EFE2",
+        "gradient_mid": "#D8EFE2",
+        "gradient_to": "#8EC9A8",
+        "pedestal": "#D8EFE2",
+        "columns_mobile": "2",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

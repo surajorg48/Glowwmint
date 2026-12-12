@@ -1,0 +1,230 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .clinical-results-{{ section.id }} {
+    background: {{ section.settings.background }};
+  }
+  .clinical-results-{{ section.id }} .clinical-results__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 4.8rem;
+    align-items: center;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    background: #fff;
+    padding: 0.6rem;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__photo {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__photo img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__label {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    margin: 0;
+    padding: 0.35rem 0.7rem;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1f1d24;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__heading {
+    margin: 0 0 2.4rem;
+    color: #241c35;
+    font-size: clamp(3.2rem, 4vw, 4.8rem);
+    line-height: 1.05;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__stat {
+    margin: 0 0 2rem;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__stat:last-child {
+    margin-bottom: 0;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__agree {
+    margin: 0 0 0.35rem;
+    color: #1a1a1a;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .clinical-results-{{ section.id }} .clinical-results__text {
+    margin: 0;
+    color: #3d3d3d;
+    font-size: 1.55rem;
+    line-height: 1.45;
+  }
+  @media screen and (max-width: 989px) {
+    .clinical-results-{{ section.id }} .clinical-results__grid {
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+    }
+    .clinical-results-{{ section.id }} .clinical-results__heading {
+      margin-bottom: 1.8rem;
+    }
+    .clinical-results-{{ section.id }} .clinical-results__text {
+      font-size: 1.45rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="clinical-results-{{ section.id }} section-{{ section.id }}-padding">
+  <div class="page-width">
+    <div class="clinical-results__grid">
+      <div class="clinical-results__photos">
+        <figure class="clinical-results__photo">
+          <img
+            src="{{ 'westmore-clinical-before.png' | asset_url }}"
+            alt="Before: neck and chest with visible spots and uneven tone"
+            width="768"
+            height="1024"
+            loading="lazy"
+          >
+          <figcaption class="clinical-results__label">Before</figcaption>
+        </figure>
+        <figure class="clinical-results__photo">
+          <img
+            src="{{ 'westmore-clinical-after.png' | asset_url }}"
+            alt="After: neck and chest with even, covered skin tone"
+            width="768"
+            height="1024"
+            loading="lazy"
+          >
+          <figcaption class="clinical-results__label">After</figcaption>
+        </figure>
+      </div>
+
+      <div class="clinical-results__copy">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="clinical-results__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          <div class="clinical-results__stat" {{ block.shopify_attributes }}>
+            {%- if block.settings.stat != blank -%}
+              <p class="clinical-results__agree">{{ block.settings.stat | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="clinical-results__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Clinical results",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clinical Results"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#f6f1ec"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "result",
+      "name": "Result",
+      "settings": [
+        {
+          "type": "text",
+          "id": "stat",
+          "label": "Stat",
+          "default": "100% AGREE"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Covers the appearance of spots, blemishes, and aging."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Clinical results",
+      "blocks": [
+        {
+          "type": "result",
+          "settings": {
+            "stat": "100% AGREE",
+            "text": "Different than any body coverage they've used previously."
+          }
+        },
+        {
+          "type": "result",
+          "settings": {
+            "stat": "100% AGREE",
+            "text": "Covers the appearance of spots, blemishes, and aging."
+          }
+        },
+        {
+          "type": "result",
+          "settings": {
+            "stat": "96% AGREE",
+            "text": "Would use Body Coverage Perfector in place of a self-tanner."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

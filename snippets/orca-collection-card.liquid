@@ -1,0 +1,175 @@
+{% doc %}
+  Collection card with a gradient stage, product cutout, title, and count.
+
+  @param {object} [card_collection] - Collection to render
+  @param {number} [index] - Card index for staggered decoration
+  @param {object} [card_image] - Optional image override from block settings
+  @param {string} [card_title] - Optional title override from block settings
+
+  @example
+  {% render 'orca-collection-card', card_collection: collection, index: forloop.index %}
+{% enddoc %}
+
+{%- liquid
+  assign target_col = blank
+
+  # 1. Resolve collection object from parameter or collections lookup
+  if card_collection != blank
+    if card_collection.title != blank
+      assign target_col = card_collection
+    else
+      # card_collection might be a handle string like 'korean-beauty'
+      assign target_col = collections[card_collection]
+    endif
+  endif
+
+  # 2. If still blank, resolve by card_title
+  if target_col == blank or target_col.title == blank
+    if card_title != blank
+      assign title_lower = card_title | downcase
+      if title_lower contains 'sun' or title_lower contains 'protection'
+        assign target_col = collections['sun-protection']
+      elsif title_lower contains 'cream' or title_lower contains 'moistur'
+        assign target_col = collections['creams-moisturizers']
+      elsif title_lower contains 'cleanser' or title_lower contains 'toner'
+        assign target_col = collections['cleansers-toners']
+      elsif title_lower contains 'serum' or title_lower contains 'booster'
+        assign target_col = collections['serums-boosters']
+      elsif title_lower == 'skincare' or title_lower contains 'skincare'
+        assign target_col = collections['skincare']
+      elsif title_lower contains 'korean' or title_lower contains 'beauty'
+        assign target_col = collections['korean-beauty']
+      elsif title_lower contains 'cosmetic' or title_lower contains 'makeup'
+        assign target_col = collections['cosmetics']
+      endif
+    endif
+  endif
+
+  # 3. If still blank, fallback by index
+  if target_col == blank or target_col.title == blank
+    case index
+      when 1
+        assign target_col = collections['korean-beauty']
+      when 2
+        assign target_col = collections['cosmetics']
+      when 3
+        assign target_col = collections['skincare']
+      when 4
+        assign target_col = collections['serums-boosters']
+      when 5
+        assign target_col = collections['cleansers-toners']
+      when 6
+        assign target_col = collections['creams-moisturizers']
+      when 7
+        assign target_col = collections['sun-protection']
+    endcase
+  endif
+
+  # Handle and Title resolution
+  assign col_handle = target_col.handle
+  if col_handle == blank
+    if card_title != blank
+      assign col_handle = card_title | handleize
+    endif
+  endif
+
+  if card_title != blank
+    assign title = card_title
+  elsif target_col.title != blank
+    assign title = target_col.title
+  else
+    assign title = 'onboarding.collection_title' | t
+  endif
+
+  # Count resolution
+  if target_col != blank and target_col.all_products_count != blank
+    assign count = target_col.all_products_count
+  else
+    assign count = 0
+  endif
+
+  # URL resolution
+  if target_col.url != blank
+    assign card_url = target_col.url
+  elsif col_handle != blank
+    assign card_url = '/collections/' | append: col_handle
+  else
+    assign card_url = routes.all_products_collection_url | default: '/collections/all'
+  endif
+
+  # Image resolution — curated category assets first (primary #D8EFE2 / secondary #8EC9A8), then Theme Editor override, then collection image
+  assign cutout_asset = blank
+
+  case col_handle
+    when 'korean-beauty'
+      assign cutout_asset = 'orca-cat-korean-beauty.png'
+    when 'cosmetics'
+      assign cutout_asset = 'orca-cat-cosmetics.png'
+    when 'skincare'
+      assign cutout_asset = 'orca-cat-skincare.png'
+    when 'serums-boosters'
+      assign cutout_asset = 'orca-cat-serums-boosters.png'
+    when 'cleansers-toners'
+      assign cutout_asset = 'orca-cat-cleansers-toners.png'
+    when 'creams-moisturizers'
+      assign cutout_asset = 'orca-cat-creams-moisturizers.png'
+    when 'sun-protection'
+      assign cutout_asset = 'orca-cat-sun-protection.png'
+  endcase
+
+  assign media = blank
+  if cutout_asset == blank and card_image != blank
+    assign media = card_image
+  elsif cutout_asset == blank and target_col != blank
+    assign media = target_col.image
+  endif
+-%}
+
+<a href="{{ card_url }}" class="orca-cat-card" data-collection-handle="{{ col_handle | escape }}">
+  <span class="orca-cat-card__stage">
+    {%- if cutout_asset != blank -%}
+      <img
+        class="orca-cat-card__image"
+        src="{{ cutout_asset | asset_url }}"
+        srcset="{{ cutout_asset | asset_url }} 1024w"
+        sizes="(min-width: 990px) 28vw, (min-width: 750px) 45vw, 82vw"
+        alt="{{ title | escape }}"
+        width="1024"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      >
+    {%- elsif media != blank -%}
+      {{
+        media
+        | image_url: width: 1024
+        | image_tag:
+          class: 'orca-cat-card__image',
+          widths: '360, 540, 720, 1024',
+          sizes: '(min-width: 990px) 28vw, (min-width: 750px) 45vw, 82vw',
+          loading: 'lazy',
+          alt: title
+      }}
+    {%- else -%}
+      <span class="orca-cat-card__image orca-cat-card__image--empty" aria-hidden="true"></span>
+    {%- endif -%}
+  </span>
+  <span class="orca-cat-card__footer">
+    <span class="orca-cat-card__copy">
+      <span class="orca-cat-card__title">{{ title | escape }}</span>
+      <span class="orca-cat-card__count">
+        {%- assign count_trans = 'sections.collection_list.product_count' | t: count: count -%}
+        {%- if count_trans contains 'Translation missing' or count_trans == blank -%}
+          {{ count }} {% if count == 1 %}product{% else %}products{% endif %}
+        {%- else -%}
+          {{ count_trans }}
+        {%- endif -%}
+      </span>
+    </span>
+    <span class="orca-cat-card__go" aria-hidden="true">
+      <svg class="icon icon-arrow-right orca-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </span>
+  </span>
+</a>

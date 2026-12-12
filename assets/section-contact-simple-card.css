@@ -1,0 +1,143 @@
+/* Contact Simple Card Section - GlowwMint Brand Style */
+.contact-card-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.contact-card-section .page-width {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.contact-card {
+  max-width: 660px;
+  margin: 0 auto;
+  background-color: var(--card-bg, #ffffff);
+  border-radius: var(--card-radius, 36px);
+  padding: clamp(3.5rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+  box-shadow: 0 24px 64px rgba(21, 82, 47, 0.08), 0 4px 20px rgba(21, 82, 47, 0.04);
+  border: 1px solid rgba(142, 201, 168, 0.45);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 72px rgba(21, 82, 47, 0.12), 0 6px 24px rgba(21, 82, 47, 0.05);
+}
+
+.contact-card__eyebrow {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #15522F;
+  margin-bottom: 0.75rem;
+}
+
+.contact-card__title {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #15522F;
+  margin: 0 0 1rem 0;
+  line-height: 1.15;
+}
+
+.contact-card__subheading {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #4B5563;
+  max-width: 480px;
+  margin: 0 auto 2.25rem;
+}
+
+.contact-card__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #D8EFE2 0%, #8EC9A8 100%);
+  color: #15522F !important;
+  border-radius: 9999px;
+  padding: 16px 38px;
+  text-decoration: none;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 28px rgba(21, 82, 47, 0.18);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+.contact-card__pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(21, 82, 47, 0.28);
+  background: #15522F;
+  color: #ffffff !important;
+}
+
+.contact-card__pill:active {
+  transform: translateY(0);
+}
+
+.contact-card__icon {
+  display: inline-block;
+  flex-shrink: 0;
+  stroke: currentColor;
+  vertical-align: middle;
+}
+
+.contact-card__email-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.contact-card__hint {
+  font-size: 0.8125rem;
+  color: rgba(21, 82, 47, 0.65);
+  margin-top: 1.25rem;
+  letter-spacing: 0.01em;
+}
+
+@media screen and (max-width: 749px) {
+  .contact-card {
+    border-radius: 26px;
+    padding: 2.75rem 1.5rem;
+    max-width: 100%;
+  }
+
+  .contact-card__title {
+    font-size: 1.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-card__subheading {
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-card__pill {
+    padding: 14px 26px;
+    font-size: 0.95rem;
+    gap: 10px;
+  }
+
+  .contact-card__icon {
+    width: 19px;
+    height: 19px;
+  }
+}

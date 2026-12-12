@@ -1,0 +1,23 @@
+{%- comment -%}
+  Outputs a <source> for screens below 750px.
+  Theme asset filename wins when set, otherwise the image picker.
+  Uses asset_img_url for responsive CDN resizing and automatic WebP/AVIF delivery.
+{%- endcomment -%}
+{%- liquid
+  assign asset_name = mobile_image_asset | default: '' | strip
+-%}
+{%- if asset_name != blank -%}
+  <source
+    media="(max-width: 749px)"
+    srcset="{{ asset_name | asset_img_url: '480x' }} 480w, {{ asset_name | asset_img_url: '750x' }} 750w, {{ asset_name | asset_img_url: '900x' }} 900w"
+    sizes="100vw"
+  >
+{%- elsif image_mobile != blank -%}
+  <source
+    media="(max-width: 749px)"
+    srcset="{{ image_mobile | image_url: width: 480 }} 480w, {{ image_mobile | image_url: width: 750 }} 750w, {{ image_mobile | image_url: width: 1100 }} 1100w"
+    sizes="100vw"
+    width="{{ image_mobile.width }}"
+    height="{{ image_mobile.width | divided_by: image_mobile.aspect_ratio | round }}"
+  >
+{%- endif -%}

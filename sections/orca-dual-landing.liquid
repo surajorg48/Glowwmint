@@ -1,0 +1,323 @@
+{{ 'section-orca-dual-landing.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign mobile_data = product.metafields.custom.mobile_landing_content.value
+  assign desktop_data = product.metafields.custom.desktop_landing_content.value
+  assign landing_status = product.metafields.custom.landing_status.value
+
+  assign is_active = false
+  if landing_status == 'approved'
+    assign is_active = true
+  endif
+  if request.design_mode
+    assign is_active = true
+  endif
+  if section.settings.force_show
+    assign is_active = true
+  endif
+-%}
+
+{%- if mobile_data != blank -%}
+  <div
+    class="orca-dual-landing-mobile {% if section.settings.hide_desktop_banners_on_mobile %}orca-hide-desktop-banners-on-mobile{% endif %} {% unless is_active %}orca-pending-preview{% endunless %}"
+    data-orca-version="{{ mobile_data.version | default: 1 }}"
+    data-orca-status="{{ landing_status | default: 'draft' }}"
+    {% unless is_active %}style="display: none !important;"{% endunless %}
+  >
+    <div class="orca-mob-container">
+      {%- comment -%} 1. Mobile Hero Card {%- endcomment -%}
+      {%- if mobile_data.mobile_hero != blank and section.settings.show_hero -%}
+        <div class="orca-mob-hero">
+          <div class="orca-mob-hero-media">
+            {%- if mobile_data.mobile_hero.image_url != blank -%}
+              <img
+                src="{{ mobile_data.mobile_hero.image_url }}"
+                alt="{{ mobile_data.mobile_hero.title | escape }}"
+                class="orca-mob-hero-img"
+                loading="eager"
+                width="600"
+                height="600"
+              >
+            {%- endif -%}
+            {%- if mobile_data.mobile_hero.badge != blank -%}
+              <span class="orca-mob-hero-badge">{{ mobile_data.mobile_hero.badge }}</span>
+            {%- endif -%}
+          </div>
+          <div class="orca-mob-hero-content">
+            {%- if mobile_data.mobile_hero.eyebrow != blank -%}
+              <span class="orca-mob-eyebrow">{{ mobile_data.mobile_hero.eyebrow }}</span>
+            {%- endif -%}
+            <h2 class="orca-mob-hero-title">{{ mobile_data.mobile_hero.title }}</h2>
+            {%- if mobile_data.mobile_hero.subtitle != blank -%}
+              <p class="orca-mob-hero-subtitle">{{ mobile_data.mobile_hero.subtitle }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} 2. Results / Clinical Stats {%- endcomment -%}
+      {%- if mobile_data.results_stats != blank and section.settings.show_stats -%}
+        <div class="orca-mob-stats-grid">
+          {%- for stat in mobile_data.results_stats -%}
+            <div class="orca-mob-stat-box">
+              <div class="orca-mob-stat-val">{{ stat.stat }}</div>
+              <div class="orca-mob-stat-lbl">{{ stat.label }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} 3. Feature Highlights {%- endcomment -%}
+      {%- if mobile_data.highlights != blank and section.settings.show_highlights -%}
+        <div class="orca-mob-section-head">
+          <h3 class="orca-mob-section-title">Key Formula Highlights</h3>
+          <p class="orca-mob-section-desc">Clinically designed for daily performance</p>
+        </div>
+        <div class="orca-mob-highlights-grid">
+          {%- for h in mobile_data.highlights -%}
+            <div class="orca-mob-highlight-card">
+              <div class="orca-mob-highlight-icon">
+                {%- case h.icon -%}
+                  {%- when 'shield' -%}
+                    <svg class="orca-svg-icon" viewBox="0 0 24 24"><path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm0 18c-3.75-1.12-6.5-5.11-6.5-9V6.3l6.5-2.17 6.5 2.17V11c0 3.89-2.75 7.88-6.5 9z"/></svg>
+                  {%- when 'droplet' -%}
+                    <svg class="orca-svg-icon" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  {%- when 'clock' -%}
+                    <svg class="orca-svg-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                  {%- when 'leaf' -%}
+                    <svg class="orca-svg-icon" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+                  {%- else -%}
+                    <svg class="orca-svg-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                {%- endcase -%}
+              </div>
+              <div class="orca-mob-highlight-info">
+                <div class="orca-mob-highlight-title">{{ h.title }}</div>
+                <p class="orca-mob-highlight-desc">{{ h.description }}</p>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} 4. Visual Story Cards {%- endcomment -%}
+      {%- if mobile_data.visual_story != blank and section.settings.show_story -%}
+        <div class="orca-mob-story-list">
+          {%- for card in mobile_data.visual_story -%}
+            <div class="orca-mob-story-card">
+              {%- if card.image_url != blank -%}
+                <div class="orca-mob-story-media">
+                  <img
+                    src="{{ card.image_url }}"
+                    alt="{{ card.heading | escape }}"
+                    class="orca-mob-story-img"
+                    loading="lazy"
+                    width="600"
+                    height="450"
+                  >
+                  {%- if card.badge != blank -%}
+                    <span class="orca-mob-story-badge">{{ card.badge }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              <div class="orca-mob-story-body">
+                {%- if card.eyebrow != blank -%}
+                  <span class="orca-mob-eyebrow">{{ card.eyebrow }}</span>
+                {%- endif -%}
+                <h4 class="orca-mob-story-heading">{{ card.heading }}</h4>
+                <p class="orca-mob-story-text">{{ card.body }}</p>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} 5. Mobile Application Routine {%- endcomment -%}
+      {%- if mobile_data.quick_routine != blank and section.settings.show_routine -%}
+        <div class="orca-mob-routine-container">
+          <div class="orca-mob-section-head">
+            <h3 class="orca-mob-section-title">How To Use</h3>
+            <p class="orca-mob-section-desc">Quick 3-step routine for maximum efficacy</p>
+          </div>
+          <div class="orca-mob-routine-steps">
+            {%- for step in mobile_data.quick_routine -%}
+              <div class="orca-mob-routine-step">
+                <div class="orca-mob-step-num">{{ step.step_number }}</div>
+                <div class="orca-mob-step-info">
+                  <div class="orca-mob-step-title">{{ step.title }}</div>
+                  <p class="orca-mob-step-desc">{{ step.description }}</p>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} 6. Comparison Card {%- endcomment -%}
+      {%- if mobile_data.comparison_card != blank and section.settings.show_comparison -%}
+        <div class="orca-mob-comparison">
+          <div class="orca-mob-section-head">
+            <h3 class="orca-mob-section-title">{{ mobile_data.comparison_card.title }}</h3>
+          </div>
+          <table class="orca-mob-comparison-table">
+            <thead>
+              <tr>
+                <th>Standard</th>
+                <th class="orca-us">{{ mobile_data.comparison_card.our_label }}</th>
+                <th>{{ mobile_data.comparison_card.competitor_label }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in mobile_data.comparison_card.rows -%}
+                <tr>
+                  <td>{{ row.feature }}</td>
+                  <td class="orca-us">
+                    <span class="orca-mob-check">✓</span>
+                  </td>
+                  <td>
+                    <span class="orca-mob-cross">✕</span>
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} 7. Touch-Friendly FAQ Accordion {%- endcomment -%}
+      {%- if mobile_data.faq != blank and section.settings.show_faq -%}
+        <div class="orca-mob-faq">
+          <div class="orca-mob-section-head">
+            <h3 class="orca-mob-section-title">Frequently Asked Questions</h3>
+            <p class="orca-mob-section-desc">Everything you need to know before ordering</p>
+          </div>
+          <div class="orca-mob-faq-list">
+            {%- for f in mobile_data.faq -%}
+              <details class="orca-mob-faq-item" {% if forloop.first %}open{% endif %}>
+                <summary class="orca-mob-faq-summary">
+                  <span>{{ f.question }}</span>
+                  <span class="orca-mob-faq-icon">+</span>
+                </summary>
+                <div class="orca-mob-faq-content">
+                  <p>{{ f.answer }}</p>
+                </div>
+              </details>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} 8. Quick CTA Button linking to Add To Cart {%- endcomment -%}
+      {%- if section.settings.show_cta -%}
+        <div class="orca-mob-cta-box">
+          <div class="orca-mob-cta-title">{{ mobile_data.quick_cta.button_text | default: 'Claim Your Set' }}</div>
+          <div class="orca-mob-cta-sub">{{ mobile_data.quick_cta.subtext | default: 'Free Tracked Shipping • 14-Day Guarantee' }}</div>
+          <button type="button" class="orca-mob-cta-btn" onclick="orcaScrollToBuyBox()">
+            {{ mobile_data.quick_cta.button_text | default: 'Order Now' }}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script>
+    function orcaScrollToBuyBox() {
+      var target = document.querySelector('form[action*="/cart/add"], #AddToCartForm, .product-form, #product-form-installment');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    (function() {
+      // Allow live mobile preview via ?landing_preview=1 or #preview
+      if (window.location.search.indexOf('landing_preview=1') !== -1 || window.location.hash.indexOf('preview') !== -1) {
+        var el = document.querySelector('.orca-dual-landing-mobile');
+        if (el) {
+          if (window.innerWidth < 750) {
+            el.style.setProperty('display', 'block', 'important');
+            var banners = document.querySelectorAll('[id*="image_banner_"], [id*="image_with_text_"]');
+            banners.forEach(function(b) {
+              b.style.setProperty('display', 'none', 'important');
+            });
+          }
+        }
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Orca Dual Landing",
+  "tag": "section",
+  "class": "section-orca-dual-landing",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "force_show",
+      "label": "Force Show Mobile Landing (Preview Mode)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop_banners_on_mobile",
+      "label": "Hide Legacy Desktop Banners on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Show Mobile Hero",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Clinical Stats",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_highlights",
+      "label": "Show Highlights",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_story",
+      "label": "Show Visual Story",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_routine",
+      "label": "Show How To Use Routine",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comparison",
+      "label": "Show Comparison Card",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faq",
+      "label": "Show Mobile FAQ",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show Quick CTA",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Orca Dual Landing"
+    }
+  ]
+}
+{% endschema %}

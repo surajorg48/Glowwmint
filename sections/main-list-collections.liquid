@@ -1,0 +1,251 @@
+{{ 'orca-collections.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | default: 56 | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 56 | times: 0.75 | round: 0 }}px;
+  }
+
+  #shopify-section-{{ section.id }} {
+    --orca-cat-from: {{ section.settings.gradient_from | default: '#D8EFE2' }};
+    --orca-cat-mid: {{ section.settings.gradient_mid | default: '#D8EFE2' }};
+    --orca-cat-to: {{ section.settings.gradient_to | default: '#8EC9A8' }};
+    --orca-cat-pedestal: {{ section.settings.pedestal | default: '#D8EFE2' }};
+    --orca-cats-cols: {{ section.settings.columns_desktop | default: 2 }};
+    --orca-cats-cols-mobile: {{ section.settings.columns_mobile | default: 1 }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | default: 56 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | default: 56 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="orca-cats color-{{ section.settings.color_scheme | default: 'background-1' }} gradient{% if section.blocks.size == 2 or section.settings.columns_desktop == 2 %} orca-cats--two-cols{% endif %}">
+  <div class="page-width isolate section-{{ section.id }}-padding">
+    {%- if section.settings.eyebrow != blank or section.settings.title != blank or section.settings.description != blank -%}
+      <header class="orca-cats__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="orca-cats__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h1 id="SectionHeading-{{ section.id }}" class="orca-cats__title {{ section.settings.heading_size | default: 'h1' }}">
+            {{ section.settings.title }}
+          </h1>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="orca-cats__description">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <ul
+      class="orca-cats__grid"
+      id="CollectionList-{{ section.id }}"
+      role="list"
+      aria-label="{{ section.settings.title | default: 'Collections' | escape }}"
+    >
+      {%- liquid
+        assign has_rendered = false
+      -%}
+
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign has_rendered = true -%}
+          <li
+            id="CollectionListItem-{{ section.id }}-{{ forloop.index }}"
+            class="orca-cats__item"
+            {{ block.shopify_attributes }}
+          >
+            {% render 'orca-collection-card',
+              card_collection: block.settings.collection,
+              card_image: block.settings.image,
+              card_title: block.settings.title,
+              index: forloop.index
+            %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- unless has_rendered -%}
+        {%- for collection in collections -%}
+          {%- unless collection.handle == 'frontpage' -%}
+            {%- assign has_rendered = true -%}
+            <li
+              id="CollectionListItem-{{ section.id }}-{{ forloop.index }}"
+              class="orca-cats__item"
+            >
+              {% render 'orca-collection-card',
+                card_collection: collection,
+                index: forloop.index
+              %}
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endunless -%}
+
+      {%- unless has_rendered -%}
+        <li class="orca-cats__item">
+          {% render 'orca-collection-card',
+            card_title: 'Korean Beauty',
+            index: 1
+          %}
+        </li>
+        <li class="orca-cats__item">
+          {% render 'orca-collection-card',
+            card_title: 'Cosmetics',
+            index: 2
+          %}
+        </li>
+      {%- endunless -%}
+    </ul>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-list-collections.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop by category"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:sections.main-list-collections.settings.title.label",
+      "default": "Our Collections"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover our curated Korean Beauty and Cosmetics essentials."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "1",
+      "label": "Columns on mobile"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "gradient_from",
+      "label": "Gradient start",
+      "default": "#D8EFE2"
+    },
+    {
+      "type": "color",
+      "id": "gradient_mid",
+      "label": "Gradient middle",
+      "default": "#D8EFE2"
+    },
+    {
+      "type": "color",
+      "id": "gradient_to",
+      "label": "Gradient end",
+      "default": "#8EC9A8"
+    },
+    {
+      "type": "color",
+      "id": "pedestal",
+      "label": "Pedestal color",
+      "default": "#D8EFE2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

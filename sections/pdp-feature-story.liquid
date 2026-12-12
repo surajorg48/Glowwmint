@@ -1,0 +1,456 @@
+{{ 'section-pdp-feature-story.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign current_handle = product.handle
+
+  if current_handle contains 'tattoo' or current_handle contains 'concealer'
+    assign default_eyebrow_1 = 'THE COVERAGE'
+    assign default_heading_1 = 'High-density pigment, zero cakey finish.'
+    assign default_p1_1 = 'Medical-grade waterproof concealer completely camouflages dark tattoos, birthmarks, and scars with sweat-resistant all-day staying power.'
+    assign default_p2_1 = 'Formulated with protective cream skin-care benefits. Quick-drying, flexible formula that moves naturally with your skin without cracking.'
+    assign default_image_1 = product.images[0] | default: product.featured_image
+
+    assign default_eyebrow_2 = 'THE GUIDE'
+    assign default_heading_2 = 'Seamless coverage you can apply in seconds.'
+    assign default_p1_2 = 'Simple 3-step application: dip the precision brush, dab over targeted tattoos or blemishes, and blend outwards until edges disappear.'
+    assign default_p2_2 = 'Quick-drying 60-second formula creates an invisible waterproof seal. Paired with gentle remover gel for effortless, zero-rub clean-up.'
+    assign default_image_2 = product.images[1] | default: product.images[0] | default: product.featured_image
+
+  elsif current_handle contains 'collagen' or current_handle contains 'melaxin'
+    assign default_eyebrow_1 = 'THE SCIENCE'
+    assign default_heading_1 = 'Deep collagen infusion, not surface moisture.'
+    assign default_p1_1 = 'Advanced Korean low-molecular collagen and multi-peptide complex penetrate deep to restore skin density, elasticity, and youthful bounce.'
+    assign default_p2_1 = 'Clinically formulated for daily morning and night repair. Complete dual-action set delivers visible firmness and non-sticky, glowing hydration.'
+    assign default_image_1 = product.images[0] | default: product.featured_image
+
+    assign default_eyebrow_2 = 'THE GUIDE'
+    assign default_heading_2 = 'A 2-step ritual for radiant, bouncy skin.'
+    assign default_p1_2 = 'Apply 3 to 4 drops of the collagen ampoule after cleansing, pressing gently into face and neck until fully absorbed.'
+    assign default_p2_2 = 'Follow with the barrier-locking cream to seal in peptides and maximize elasticity. Lightweight, fast-absorbing texture perfect under makeup or overnight.'
+    assign default_image_2 = product.images[1] | default: product.images[0] | default: product.featured_image
+
+  elsif current_handle contains 'westmore' or current_handle contains 'coverage' or current_handle contains 'selvorei'
+    assign default_eyebrow_1 = 'THE FORMULA'
+    assign default_heading_1 = 'Flawless coverage that stays, not melts away.'
+    assign default_p1_1 = 'Waterproof, transfer-resistant micro-pigments blend seamlessly over scars, stretch marks, veins, and tattoos with natural, radiant illumination.'
+    assign default_p2_1 = 'Infused with skin-loving hydration. Buildable, weightless finish that lasts up to 24 hours without feeling heavy.'
+    assign default_image_1 = product.featured_image
+
+    assign default_eyebrow_2 = 'THE GUIDE'
+    assign default_heading_2 = 'A 3-minute routine you can master in one try.'
+    assign default_p1_2 = 'Apply small dots directly onto target areas and blend outward with the high-density kabuki brush. Sets in 2 to 3 minutes for smudge-proof, transfer-free perfection.'
+    assign default_p2_2 = 'Pictured complete kit: 103 ml / 3.5 FL.OZ perfection tube + pro blending brush. Effortless day-to-night coverage that washes off cleanly with your favorite cleanser.'
+    assign default_image_2 = 'landing-packing-list.jpg' | asset_url
+
+  else
+    assign default_eyebrow_1 = 'THE CRAFT'
+    assign default_heading_1 = product.title | default: 'Pure Perfection' | append: ' with weight, not compromise.'
+    assign default_p1_1 = 'Designed with premium clean ingredients, seamless blendability, and long-lasting performance for all skin types and tones.'
+    assign default_p2_1 = 'Fan-favorite daily essential. Thoughtfully formulated to deliver visible confidence and effortless beauty from the first touch.'
+    assign default_image_1 = product.images[0] | default: product.featured_image
+
+    assign default_eyebrow_2 = 'THE GUIDE'
+    assign default_heading_2 = 'A routine you can follow without any guesswork.'
+    assign default_p1_2 = 'Effortless step-by-step application designed for busy mornings and relaxing evenings alike.'
+    assign default_p2_2 = 'Clear instructions and gentle, everyday usability designed to fit smoothly into your daily skincare routine.'
+    assign default_image_2 = product.images[1] | default: product.featured_image
+  endif
+
+  assign card_bg = section.settings.card_bg_color | default: '#D8EFE2'
+  assign eyebrow_c = section.settings.eyebrow_color | default: '#15522F'
+-%}
+
+<div class="pdp-feature-story section-{{ section.id }}-padding" id="pdp-feature-story-{{ section.id }}">
+  <div class="page-width">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b_card_bg = block.settings.card_bg_color | default: card_bg
+          assign b_eyebrow_c = block.settings.eyebrow_color | default: eyebrow_c
+          assign b_image = block.settings.image | default: default_image_1
+          assign b_eyebrow = block.settings.eyebrow | default: default_eyebrow_1
+          assign b_heading = block.settings.heading | default: default_heading_1
+          assign b_p1 = block.settings.paragraph_1 | default: default_p1_1
+          assign b_p2 = block.settings.paragraph_2 | default: default_p2_1
+          assign is_reverse = false
+          if block.settings.layout == 'text_first'
+            assign is_reverse = true
+          elsif block.settings.layout == 'auto'
+            assign mod = forloop.index0 | modulo: 2
+            if mod == 1
+              assign is_reverse = true
+            endif
+          endif
+        -%}
+        <div
+          class="pdp-story-row{% if is_reverse %} pdp-story-row--reverse{% endif %}"
+          {{ block.shopify_attributes }}
+          style="--story-card-bg: {{ b_card_bg }}; --story-eyebrow-color: {{ b_eyebrow_c }};"
+        >
+          <div class="pdp-story-media-col">
+            <div class="pdp-story-card">
+              {%- if b_image.src != blank or b_image.width != blank -%}
+                <img
+                  src="{{ b_image | image_url: width: 960 }}"
+                  srcset="{{ b_image | image_url: width: 360 }} 360w, {{ b_image | image_url: width: 540 }} 540w, {{ b_image | image_url: width: 720 }} 720w, {{ b_image | image_url: width: 960 }} 960w"
+                  sizes="(max-width: 820px) 92vw, 46vw"
+                  alt="{{ b_heading | escape }}"
+                  loading="lazy"
+                  decoding="async"
+                  width="{{ b_image.width | default: 800 }}"
+                  height="{{ b_image.height | default: 800 }}"
+                  class="pdp-story-image"
+                >
+              {%- elsif b_image != blank -%}
+                <img
+                  src="{{ b_image }}"
+                  alt="{{ b_heading | escape }}"
+                  loading="lazy"
+                  width="900"
+                  height="900"
+                  class="pdp-story-image"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg pdp-story-placeholder' }}
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="pdp-story-text-col">
+            <div class="pdp-story-content">
+              {%- if b_eyebrow != blank -%}
+                <div class="pdp-story-eyebrow">{{ b_eyebrow }}</div>
+              {%- endif -%}
+              {%- if b_heading != blank -%}
+                <h2 class="pdp-story-heading">{{ b_heading }}</h2>
+              {%- endif -%}
+              {%- if b_p1 != blank -%}
+                <p class="pdp-story-text">{{ b_p1 }}</p>
+              {%- endif -%}
+              {%- if b_p2 != blank -%}
+                <p class="pdp-story-text">{{ b_p2 }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- liquid
+        assign card1_image = section.settings.image_1 | default: default_image_1
+        assign card1_eyebrow = section.settings.eyebrow_1 | default: default_eyebrow_1
+        assign card1_heading = section.settings.heading_1 | default: default_heading_1
+        assign card1_p1 = section.settings.paragraph_1_1 | default: default_p1_1
+        assign card1_p2 = section.settings.paragraph_1_2 | default: default_p2_1
+
+        assign card2_image = section.settings.image_2 | default: default_image_2
+        assign card2_eyebrow = section.settings.eyebrow_2 | default: default_eyebrow_2
+        assign card2_heading = section.settings.heading_2 | default: default_heading_2
+        assign card2_p1 = section.settings.paragraph_2_1 | default: default_p1_2
+        assign card2_p2 = section.settings.paragraph_2_2 | default: default_p2_2
+      -%}
+
+      <!-- Row 1: Image on Left, Text on Right -->
+      <div
+        class="pdp-story-row"
+        style="--story-card-bg: {{ card_bg }}; --story-eyebrow-color: {{ eyebrow_c }};"
+      >
+        <div class="pdp-story-media-col">
+          <div class="pdp-story-card">
+            {%- if card1_image.src != blank or card1_image.width != blank -%}
+              <img
+                src="{{ card1_image | image_url: width: 960 }}"
+                srcset="{{ card1_image | image_url: width: 360 }} 360w, {{ card1_image | image_url: width: 540 }} 540w, {{ card1_image | image_url: width: 720 }} 720w, {{ card1_image | image_url: width: 960 }} 960w"
+                sizes="(max-width: 820px) 92vw, 46vw"
+                alt="{{ card1_heading | escape }}"
+                loading="lazy"
+                decoding="async"
+                width="{{ card1_image.width | default: 800 }}"
+                height="{{ card1_image.height | default: 800 }}"
+                class="pdp-story-image"
+              >
+            {%- elsif card1_image != blank -%}
+              <img
+                src="{{ card1_image }}"
+                alt="{{ card1_heading | escape }}"
+                loading="lazy"
+                width="900"
+                height="900"
+                class="pdp-story-image"
+              >
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg pdp-story-placeholder' }}
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="pdp-story-text-col">
+          <div class="pdp-story-content">
+            {%- if card1_eyebrow != blank -%}
+              <div class="pdp-story-eyebrow">{{ card1_eyebrow }}</div>
+            {%- endif -%}
+            {%- if card1_heading != blank -%}
+              <h2 class="pdp-story-heading">{{ card1_heading }}</h2>
+            {%- endif -%}
+            {%- if card1_p1 != blank -%}
+              <p class="pdp-story-text">{{ card1_p1 }}</p>
+            {%- endif -%}
+            {%- if card1_p2 != blank -%}
+              <p class="pdp-story-text">{{ card1_p2 }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Text on Left, Image on Right (THE GUIDE) -->
+      <div
+        class="pdp-story-row pdp-story-row--reverse"
+        style="--story-card-bg: {{ card_bg }}; --story-eyebrow-color: {{ eyebrow_c }};"
+      >
+        <div class="pdp-story-media-col">
+          <div class="pdp-story-card">
+            {%- if card2_image.src != blank or card2_image.width != blank -%}
+              <img
+                src="{{ card2_image | image_url: width: 960 }}"
+                srcset="{{ card2_image | image_url: width: 360 }} 360w, {{ card2_image | image_url: width: 540 }} 540w, {{ card2_image | image_url: width: 720 }} 720w, {{ card2_image | image_url: width: 960 }} 960w"
+                sizes="(max-width: 820px) 92vw, 46vw"
+                alt="{{ card2_heading | escape }}"
+                loading="lazy"
+                decoding="async"
+                width="{{ card2_image.width | default: 800 }}"
+                height="{{ card2_image.height | default: 800 }}"
+                class="pdp-story-image"
+              >
+            {%- elsif card2_image != blank -%}
+              <img
+                src="{{ card2_image }}"
+                alt="{{ card2_heading | escape }}"
+                loading="lazy"
+                width="900"
+                height="900"
+                class="pdp-story-image"
+              >
+            {%- else -%}
+              {{ 'product-2' | placeholder_svg_tag: 'placeholder-svg pdp-story-placeholder' }}
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="pdp-story-text-col">
+          <div class="pdp-story-content">
+            {%- if card2_eyebrow != blank -%}
+              <div class="pdp-story-eyebrow">{{ card2_eyebrow }}</div>
+            {%- endif -%}
+            {%- if card2_heading != blank -%}
+              <h2 class="pdp-story-heading">{{ card2_heading }}</h2>
+            {%- endif -%}
+            {%- if card2_p1 != blank -%}
+              <p class="pdp-story-text">{{ card2_p1 }}</p>
+            {%- endif -%}
+            {%- if card2_p2 != blank -%}
+              <p class="pdp-story-text">{{ card2_p2 }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PDP Feature Story",
+  "tag": "section",
+  "class": "section-pdp-feature-story",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Card 1 (Image Left, Text Right)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_1",
+      "label": "Card 1: Eyebrow Subtitle",
+      "info": "Leave empty for product-tailored default"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_1",
+      "label": "Card 1: Main Heading",
+      "info": "Leave empty for product-tailored default"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_1_1",
+      "label": "Card 1: Paragraph 1",
+      "info": "Leave empty for product-tailored default"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_1_2",
+      "label": "Card 1: Paragraph 2",
+      "info": "Leave empty for product-tailored default"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Card 1: Custom Image",
+      "info": "Defaults to primary product image"
+    },
+    {
+      "type": "header",
+      "content": "Card 2: The Guide (Text Left, Image Right)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_2",
+      "label": "Card 2: Eyebrow Subtitle",
+      "info": "Leave empty for product-tailored default (e.g. THE GUIDE)"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_2",
+      "label": "Card 2: Main Heading",
+      "info": "Leave empty for product-tailored default"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2_1",
+      "label": "Card 2: Paragraph 1",
+      "info": "Leave empty for product-tailored default"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2_2",
+      "label": "Card 2: Paragraph 2",
+      "info": "Leave empty for product-tailored default"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Card 2: Custom Image",
+      "info": "Defaults to secondary product image"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#D8EFE2"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow Color",
+      "default": "#15522F"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story_card",
+      "name": "Story Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow Subtitle"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Main Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "paragraph_1",
+          "label": "Paragraph 1"
+        },
+        {
+          "type": "textarea",
+          "id": "paragraph_2",
+          "label": "Paragraph 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Desktop Layout",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Alternating (Auto)"
+            },
+            {
+              "value": "image_first",
+              "label": "Image on Left"
+            },
+            {
+              "value": "text_first",
+              "label": "Image on Right"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color",
+          "label": "Card Background",
+          "default": "#D8EFE2"
+        },
+        {
+          "type": "color",
+          "id": "eyebrow_color",
+          "label": "Eyebrow Color",
+          "default": "#15522F"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP Feature Story"
+    }
+  ]
+}
+{% endschema %}

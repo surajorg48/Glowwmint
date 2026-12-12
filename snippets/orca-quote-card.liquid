@@ -1,0 +1,70 @@
+{% doc %}
+  Testimonial card used by the dual marquee rows.
+
+  @param {object} [block] - Testimonial section block
+  @param {string} [author] - Author name override
+  @param {string} [role] - Role or city override
+  @param {number} [rating] - Star rating (1-5)
+  @param {string} [quote] - Testimonial quote text
+  @param {boolean} [duplicate] - Decorative copy for a seamless marquee loop
+  @param {boolean} [editable] - When true, exposes the card to the theme editor
+{% enddoc %}
+
+{%- liquid
+  assign rating_val = rating | default: block.settings.rating | default: 5 | plus: 0
+  if rating_val < 1
+    assign rating_val = 5
+  endif
+  assign author_val = author | default: block.settings.author | default: 'Verified buyer'
+  assign initial = author_val | slice: 0 | upcase
+  assign quote_val = quote | default: block.settings.quote
+  assign role_val = role | default: block.settings.role
+-%}
+
+<article
+  class="orca-quote"
+  {% if duplicate %}aria-hidden="true"{% endif %}
+  {% if editable and block %}{{ block.shopify_attributes }}{% endif %}
+>
+  <div class="orca-quote__stars" {% unless duplicate %}aria-label="{{ 'sections.testimonials.rating' | t: rating: rating_val }}"{% endunless %}>
+    {%- for i in (1..5) -%}
+      <span class="orca-quote__star{% if i > rating_val %} orca-quote__star--empty{% endif %}" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 3.2 14.5 9l6.3.6-4.8 4.1 1.5 6.2L12 16.6 6.5 19.9l1.5-6.2L3.2 9.6 9.5 9 12 3.2z"/>
+        </svg>
+      </span>
+    {%- endfor -%}
+  </div>
+
+  {%- if quote_val != blank -%}
+    <p class="orca-quote__text">{{ quote_val | escape }}</p>
+  {%- endif -%}
+
+  <div class="orca-quote__person">
+    {%- liquid
+      assign image_alt = author_val
+      if duplicate
+        assign image_alt = ''
+      endif
+    -%}
+    {%- if block.settings.image != blank -%}
+      {{
+        block.settings.image
+        | image_url: width: 96
+        | image_tag:
+          loading: 'lazy',
+          widths: '48, 96',
+          class: 'orca-quote__avatar',
+          alt: image_alt
+      }}
+    {%- else -%}
+      <span class="orca-quote__avatar orca-quote__avatar--fallback" aria-hidden="true">{{ initial }}</span>
+    {%- endif -%}
+    <span class="orca-quote__meta">
+      <span class="orca-quote__name">{{ author_val | escape }}</span>
+      {%- if role_val != blank -%}
+        <span class="orca-quote__role">{{ role_val | escape }}</span>
+      {%- endif -%}
+    </span>
+  </div>
+</article>

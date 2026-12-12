@@ -1,0 +1,368 @@
+{{ 'orca-collections.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  #shopify-section-{{ section.id }} {
+    --orca-cat-from: {{ section.settings.gradient_from | default: '#D8EFE2' }};
+    --orca-cat-mid: {{ section.settings.gradient_mid | default: '#D8EFE2' }};
+    --orca-cat-to: {{ section.settings.gradient_to | default: '#8EC9A8' }};
+    --orca-cat-pedestal: {{ section.settings.pedestal | default: '#D8EFE2' }};
+    --orca-cats-cols: {{ section.settings.columns_desktop }};
+    --orca-cats-cols-mobile: {{ section.settings.columns_mobile }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign enable_carousel = false
+  if section.settings.enable_carousel or section.settings.swipe_on_mobile
+    assign enable_carousel = true
+  endif
+  assign used_handles = ','
+-%}
+
+<div class="orca-cats color-{{ section.settings.color_scheme }} gradient{% if enable_carousel %} orca-cats--carousel{% endif %}{% if section.blocks.size == 2 or section.settings.columns_desktop == 2 %} orca-cats--two-cols{% endif %}">
+  <div class="page-width isolate section-{{ section.id }}-padding">
+    {%- if section.settings.eyebrow != blank or section.settings.title != blank or section.settings.description != blank -%}
+      <header class="orca-cats__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="orca-cats__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 id="SectionHeading-{{ section.id }}" class="orca-cats__title {{ section.settings.heading_size }}">
+            {{ section.settings.title }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="orca-cats__description">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <ul
+      class="orca-cats__grid"
+      id="CollectionList-{{ section.id }}"
+      role="list"
+      aria-label="{{ section.settings.title | default: 'Collections' | escape }}"
+    >
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign card_collection = block.settings.collection
+          if card_collection != blank and card_collection.handle != blank
+            assign used_handles = used_handles | append: card_collection.handle | append: ','
+          else
+            assign card_collection = nil
+            for collection in collections
+              assign needle = ',' | append: collection.handle | append: ','
+              if used_handles contains needle
+              elsif collection.handle == 'frontpage'
+              elsif collection.all_products_count < 1
+              else
+                assign card_collection = collection
+                assign used_handles = used_handles | append: collection.handle | append: ','
+                break
+              endif
+            endfor
+          endif
+        -%}
+        {%- liquid
+          assign is_hidden = false
+          if forloop.index > 6
+            assign is_hidden = true
+          endif
+        -%}
+        <li
+          id="CollectionListItem-{{ section.id }}-{{ forloop.index }}"
+          class="orca-cats__item{% if is_hidden %} orca-cats__item--hidden{% endif %}"
+          {% if is_hidden %}data-collection-extra="true" aria-hidden="true"{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          {% render 'orca-collection-card',
+            card_collection: card_collection,
+            card_image: block.settings.image,
+            card_title: block.settings.title,
+            index: forloop.index
+          %}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.blocks.size > 6 -%}
+      <div class="orca-cats__all" id="CollectionAllWrapper-{{ section.id }}">
+        <button
+          type="button"
+          class="orca-cats__all-btn"
+          id="ViewAllButton-{{ section.id }}"
+          aria-expanded="false"
+          aria-controls="CollectionList-{{ section.id }}"
+        >
+          <span>{{- 'sections.collection_list.view_all' | t | default: 'View all collections' -}}</span>
+          <span aria-hidden="true" style="margin-left: 0.6rem;">&rarr;</span>
+        </button>
+      </div>
+
+      <script>
+        (function() {
+          var btn = document.getElementById('ViewAllButton-{{ section.id }}');
+          var wrapper = document.getElementById('CollectionAllWrapper-{{ section.id }}');
+          var grid = document.getElementById('CollectionList-{{ section.id }}');
+          if (!btn || !grid) return;
+
+          btn.addEventListener('click', function() {
+            var container = btn.closest('.orca-cats');
+            if (container) {
+              container.classList.add('orca-cats--expanded');
+            }
+            var hiddenItems = grid.querySelectorAll('.orca-cats__item--hidden');
+            hiddenItems.forEach(function(item) {
+              item.removeAttribute('aria-hidden');
+            });
+            btn.setAttribute('aria-expanded', 'true');
+            if (wrapper) {
+              wrapper.style.display = 'none';
+            }
+          });
+
+          document.addEventListener('shopify:block:select', function(event) {
+            var block = event.target;
+            if (block && block.classList.contains('orca-cats__item')) {
+              var container = block.closest('.orca-cats');
+              if (container) {
+                container.classList.add('orca-cats--expanded');
+                if (wrapper) wrapper.style.display = 'none';
+              }
+            }
+          });
+        })();
+      </script>
+
+      <noscript>
+        <style>
+          #shopify-section-{{ section.id }} .orca-cats__item--hidden {
+            display: block !important;
+          }
+          #CollectionAllWrapper-{{ section.id }} {
+            display: none !important;
+          }
+        </style>
+      </noscript>
+    {%- elsif section.settings.show_view_all -%}
+      <div class="orca-cats__all">
+        <a
+          href="{{ routes.collections_url }}"
+          class="orca-cats__all-btn"
+          id="ViewAllButton-{{ section.id }}"
+        >
+          {{- 'sections.collection_list.view_all' | t | default: 'View all collections' -}}
+          <span aria-hidden="true" style="margin-left: 0.6rem;">&rarr;</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collection-list.name",
+  "tag": "section",
+  "class": "section section-collection-list",
+  "max_blocks": 15,
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.popup"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop by category"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "Explore the store",
+      "label": "t:sections.collection-list.settings.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Home, beauty, family, and everyday essentials — curated."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.collection-list.settings.columns_desktop.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "Card colors"
+    },
+    {
+      "type": "color",
+      "id": "gradient_from",
+      "label": "Gradient start",
+      "default": "#D8EFE2"
+    },
+    {
+      "type": "color",
+      "id": "gradient_mid",
+      "label": "Gradient middle",
+      "default": "#D8EFE2"
+    },
+    {
+      "type": "color",
+      "id": "gradient_to",
+      "label": "Gradient end",
+      "default": "#8EC9A8"
+    },
+    {
+      "type": "color",
+      "id": "pedestal",
+      "label": "Pedestal",
+      "default": "#D8EFE2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "t:sections.collection-list.settings.show_view_all.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection-list.settings.header_mobile.content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.collection-list.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.collection-list.settings.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "1",
+      "label": "t:sections.collection-list.settings.columns_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_carousel",
+      "default": true,
+      "label": "Enable horizontal carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": true,
+      "label": "t:sections.collection-list.settings.swipe_on_mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_collection",
+      "name": "t:sections.collection-list.blocks.featured_collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-list.blocks.featured_collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title override",
+          "info": "Optional. Overrides the collection title."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image override",
+          "info": "Optional. Replaces the collection image on this card."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection-list.presets.name",
+      "blocks": [
+        { "type": "featured_collection" },
+        { "type": "featured_collection" },
+        { "type": "featured_collection" },
+        { "type": "featured_collection" },
+        { "type": "featured_collection" },
+        { "type": "featured_collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

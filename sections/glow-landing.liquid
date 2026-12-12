@@ -1,0 +1,326 @@
+{%- comment -%}
+  GlowwMint — Product landing content (benefits, key ingredients, how to use, good-to-know facts).
+  All copy is stored per product template, so each product keeps its own verified content.
+{%- endcomment -%}
+{{ 'glow-pdp.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign facts = section.blocks | where: 'type', 'fact'
+  assign benefits = section.blocks | where: 'type', 'benefit'
+  assign ingredients = section.blocks | where: 'type', 'ingredient'
+  assign steps = section.blocks | where: 'type', 'step'
+  assign problems = section.blocks | where: 'type', 'problem_solution'
+  assign routines = section.blocks | where: 'type', 'routine_step'
+  assign comparisons = section.blocks | where: 'type', 'comparison_item'
+  assign has_split = false
+  if ingredients.size > 0 or steps.size > 0
+    assign has_split = true
+  endif
+-%}
+
+<section
+  class="glow-landing glow-landing--{{ section.settings.background }} section-{{ section.id }}-padding"
+  id="GlowLanding-{{ section.id }}"
+  aria-labelledby="GlowLandingHeading-{{ section.id }}"
+>
+  <style>
+    .section-{{ section.id }}-padding { padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px; padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px; }
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+    }
+  </style>
+  <div class="page-width gl-wrap">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.intro != blank -%}
+      <header class="gl-head">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="gl-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="gl-title" id="GlowLandingHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <div class="gl-intro">{{ section.settings.intro }}</div>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    {%- if facts.size > 0 -%}
+      <dl class="gl-facts" data-count="{{ facts.size }}">
+        {%- for block in facts -%}
+          <div class="gl-fact" {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.label | escape }}</dt>
+            <dd>{{ block.settings.value | escape }}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+
+    {%- if benefits.size > 0 -%}
+      <div class="gl-block">
+        {%- if section.settings.benefits_heading != blank -%}
+          <h3 class="gl-subtitle">{{ section.settings.benefits_heading | escape }}</h3>
+        {%- endif -%}
+        <ul class="gl-benefits" role="list" data-count="{{ benefits.size }}">
+          {%- for block in benefits -%}
+            <li class="gl-benefit" {{ block.shopify_attributes }}>
+              <span class="gl-benefit__icon">{% render 'glow-icon', icon: block.settings.icon %}</span>
+              <div class="gl-benefit__body">
+                <h4 class="gl-benefit__title">{{ block.settings.title | escape }}</h4>
+                {%- if block.settings.text != blank -%}
+                  <p class="gl-benefit__text">{{ block.settings.text | escape }}</p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if has_split -%}
+      <div class="gl-split{% if ingredients.size == 0 or steps.size == 0 %} gl-split--single{% endif %}">
+        {%- if ingredients.size > 0 -%}
+          <div class="gl-panel gl-panel--ingredients">
+            <h3 class="gl-subtitle">{{ section.settings.ingredients_heading | escape }}</h3>
+            <ul class="gl-ingredients" role="list">
+              {%- for block in ingredients -%}
+                <li class="gl-ingredient" {{ block.shopify_attributes }}>
+                  <span class="gl-ingredient__dot" aria-hidden="true"></span>
+                  <div>
+                    <p class="gl-ingredient__name">{{ block.settings.name | escape }}</p>
+                    {%- if block.settings.text != blank -%}
+                      <p class="gl-ingredient__text">{{ block.settings.text | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if steps.size > 0 -%}
+          <div class="gl-panel gl-panel--steps">
+            <h3 class="gl-subtitle">{{ section.settings.steps_heading | escape }}</h3>
+            <ol class="gl-steps" role="list">
+              {%- for block in steps -%}
+                <li class="gl-step" {{ block.shopify_attributes }}>
+                  <span class="gl-step__num" aria-hidden="true">{{ forloop.index }}</span>
+                  <div>
+                    <p class="gl-step__title">{{ block.settings.title | escape }}</p>
+                    {%- if block.settings.text != blank -%}
+                      <p class="gl-step__text">{{ block.settings.text | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ol>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if problems.size > 0 -%}
+      <div class="gl-block gl-block--problems">
+        {%- if section.settings.problems_heading != blank -%}
+          <h3 class="gl-subtitle">{{ section.settings.problems_heading | escape }}</h3>
+        {%- endif -%}
+        <div class="gl-problems-grid" data-count="{{ problems.size }}">
+          {%- for block in problems -%}
+            <div class="gl-problem-card" {{ block.shopify_attributes }}>
+              <div class="gl-problem-side">
+                <span class="gl-badge gl-badge--problem">The Concern</span>
+                <h4 class="gl-problem-card__title">{{ block.settings.problem_title | escape }}</h4>
+                <p class="gl-problem-card__text">{{ block.settings.problem_text | escape }}</p>
+              </div>
+              <div class="gl-solution-side">
+                <span class="gl-badge gl-badge--solution">The Glow Solution</span>
+                <h4 class="gl-solution-card__title">{{ block.settings.solution_title | escape }}</h4>
+                <p class="gl-solution-card__text">{{ block.settings.solution_text | escape }}</p>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if routines.size > 0 -%}
+      <div class="gl-block gl-block--routine">
+        {%- if section.settings.routine_heading != blank -%}
+          <h3 class="gl-subtitle">{{ section.settings.routine_heading | escape }}</h3>
+        {%- endif -%}
+        <div class="gl-routine-timeline" data-count="{{ routines.size }}">
+          {%- for block in routines -%}
+            <div class="gl-routine-step" {{ block.shopify_attributes }}>
+              <div class="gl-routine-step__header">
+                <span class="gl-routine-step__badge">{{ block.settings.step_badge | escape }}</span>
+                <span class="gl-routine-step__title">{{ block.settings.title | escape }}</span>
+              </div>
+              {%- if block.settings.product_name != blank -%}
+                <h4 class="gl-routine-step__prod">{{ block.settings.product_name | escape }}</h4>
+              {%- endif -%}
+              <p class="gl-routine-step__text">{{ block.settings.text | escape }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if comparisons.size > 0 -%}
+      <div class="gl-block gl-block--comparison">
+        {%- if section.settings.comparison_heading != blank -%}
+          <h3 class="gl-subtitle">{{ section.settings.comparison_heading | escape }}</h3>
+        {%- endif -%}
+        <div class="gl-comparison-table-wrapper">
+          <table class="gl-comparison-table">
+            <thead>
+              <tr>
+                <th scope="col" class="gl-comp-th--feature">Care Priority</th>
+                <th scope="col" class="gl-comp-th--our">GlowwMint</th>
+                <th scope="col" class="gl-comp-th--others">Ordinary Skincare</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in comparisons -%}
+                <tr {{ block.shopify_attributes }}>
+                  <td class="gl-comp-td--feature">{{ block.settings.feature | escape }}</td>
+                  <td class="gl-comp-td--our">
+                    <span class="gl-comp-check">✓</span> {{ block.settings.our_product | escape }}
+                  </td>
+                  <td class="gl-comp-td--others">
+                    <span class="gl-comp-cross">✕</span> {{ block.settings.traditional | escape }}
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.note != blank -%}
+      <div class="gl-note" role="note">
+        <span class="gl-note__icon">{% render 'glow-icon', icon: 'info' %}</span>
+        <div class="gl-note__text">{{ section.settings.note }}</div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Glow: Product landing",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "intro", "label": "Intro text" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "blush", "label": "Soft blush" }
+      ],
+      "default": "white"
+    },
+    { "type": "text", "id": "benefits_heading", "label": "Benefits heading", "default": "Why you'll love it" },
+    { "type": "text", "id": "ingredients_heading", "label": "Ingredients heading", "default": "Key ingredients" },
+    { "type": "text", "id": "steps_heading", "label": "Steps heading", "default": "How to use" },
+    { "type": "text", "id": "problems_heading", "label": "Concern vs Solution heading", "default": "Targeted Skin Solutions" },
+    { "type": "text", "id": "routine_heading", "label": "The Daily Ritual", "default": "How It Fits Your Routine" },
+    { "type": "text", "id": "comparison_heading", "label": "Comparison heading", "default": "The GlowwMint Difference" },
+    { "type": "richtext", "id": "note", "label": "Good-to-know note" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Best for" },
+        { "type": "text", "id": "value", "label": "Value", "default": "All skin types" }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "sun", "label": "Sun" },
+            { "value": "moon", "label": "Moon" },
+            { "value": "feather", "label": "Feather" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "target", "label": "Target" },
+            { "value": "bubbles", "label": "Bubbles" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "eye", "label": "Eye" },
+            { "value": "hand", "label": "Hand" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "sparkle"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Benefit title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "ingredient",
+      "name": "Ingredient / item",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Ingredient" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "problem_solution",
+      "name": "Concern & Solution",
+      "settings": [
+        { "type": "text", "id": "problem_title", "label": "The Concern", "default": "Harsh, stripping formulas" },
+        { "type": "textarea", "id": "problem_text", "label": "Concern details", "default": "Can disrupt the natural moisture barrier and leave skin feeling parched." },
+        { "type": "text", "id": "solution_title", "label": "The Glow Solution", "default": "Gentle barrier-nourishing care" },
+        { "type": "textarea", "id": "solution_text", "label": "Solution details", "default": "Formulated to soothe, protect, and replenish essential hydration." }
+      ]
+    },
+    {
+      "type": "routine_step",
+      "name": "Routine Step",
+      "settings": [
+        { "type": "text", "id": "step_badge", "label": "Badge (e.g. Step 01, AM / PM)", "default": "Step 01" },
+        { "type": "text", "id": "title", "label": "Step Name", "default": "Cleanse" },
+        { "type": "text", "id": "product_name", "label": "Product Focus", "default": "Gentle Cleanser" },
+        { "type": "textarea", "id": "text", "label": "How to apply", "default": "Massage gently over damp skin and rinse with lukewarm water." }
+      ]
+    },
+    {
+      "type": "comparison_item",
+      "name": "Comparison Point",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Care Priority", "default": "Formula Texture" },
+        { "type": "text", "id": "our_product", "label": "GlowwMint", "default": "Lightweight, absorbs effortlessly with no sticky residue" },
+        { "type": "text", "id": "traditional", "label": "Ordinary Skincare", "default": "Heavy, film-forming, slow to absorb" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Glow: Product landing" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

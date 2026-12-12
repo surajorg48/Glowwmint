@@ -1,0 +1,873 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_mhcn3t": {
+          "type": "breadcrumbs",
+          "settings": {
+            "title_home": "Home",
+            "padding_top": 0,
+            "padding_top_mb": 0,
+            "padding_bottom": 0,
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "testimonial_images_dwVMnc": {
+          "type": "testimonial-images",
+          "disabled": true,
+          "settings": {
+            "image_size": 0.8,
+            "image_space": -18,
+            "hide_img_2": false,
+            "hide_img_3": false,
+            "hide_img_4": false,
+            "hide_img_5": false,
+            "text_block": "<p>★★★★★ Excellent 4.8</p>",
+            "text_size": 13,
+            "text_style": "body"
+          }
+        },
+        "2fead2d5-7a3f-49d9-bacf-1d813be9861e": {
+          "type": "review",
+          "settings": {
+            "lrw_text": "",
+            "text_size": 14,
+            "star_style": "star",
+            "star_size": 0.7,
+            "lrw_star_color": "#07142b",
+            "lrw_star_color_disable": "#eeeeee",
+            "lrw_color": "#07142b",
+            "margin_top": 15,
+            "margin_bottom": 10
+          }
+        },
+        "title_JizAxD": {
+          "type": "title",
+          "settings": {
+            "title_size": 28,
+            "title_height": 120,
+            "text_transform": "none"
+          }
+        },
+        "8f8d8903-27e7-4cac-99c4-ec1b60b7f309": {
+          "type": "fomo",
+          "settings": {
+            "fomo_text_before": "<strong>(x) people are looking at this!</strong>",
+            "text_style": "uppercase",
+            "text_size": 10,
+            "color_scheme": "background-1",
+            "fomo_border_activate": false,
+            "fomo_border": 0,
+            "fomo_border_color": "#D8EFE2",
+            "pill_color": "#000000",
+            "fomo_min": 8,
+            "fomo_max": 16,
+            "fomo_speed": 3,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "margin_top": 16,
+            "margin_bottom": 0
+          },
+          "disabled": true
+        },
+        "promo_iRay6a": {
+          "type": "promo",
+          "settings": {
+            "icon": "check_mark",
+            "icon_width": 20,
+            "content": "<p>Removes daily dirt & impurities</p>",
+            "font_size": 90
+          }
+        },
+        "promo_H7CMnc": {
+          "type": "promo",
+          "settings": {
+            "icon": "heart",
+            "icon_width": 20,
+            "content": "<p>Gentle on sensitive skin</p>",
+            "font_size": 90
+          }
+        },
+        "promo_MiFPrA": {
+          "type": "promo",
+          "settings": {
+            "icon": "leaf",
+            "icon_width": 20,
+            "content": "<p>Leaves skin soft, never tight</p>",
+            "font_size": 90
+          }
+        },
+        "promo_EhjWkh": {
+          "type": "promo",
+          "settings": {
+            "icon": "bottle",
+            "icon_width": 20,
+            "content": "<p>Easy pump-foam dispenser</p>",
+            "font_size": 90
+          }
+        },
+        "auto_tabs_epeaKh": {
+          "type": "auto_tabs",
+          "disabled": true,
+          "settings": {
+            "tabs_color_scheme": "scheme-c8c05c75-1914-4148-9446-95aa92ade006",
+            "compact": false,
+            "auto_tab_heading": 13,
+            "padding_top": 16,
+            "padding_bottom": 16
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "price_style": "price",
+            "price_size": 20,
+            "badge_text_1": 13,
+            "price_first": false,
+            "badge_bg_1": "#d10000",
+            "badge_price_1": "#ffffff",
+            "price_size_2": 1,
+            "badge_price": "#8b8d8f",
+            "price_bold_2": false,
+            "sale_price_color": "#d50000",
+            "regular_price_color": "#212121",
+            "price_bold": true,
+            "badge_hide": false,
+            "taxes_hide": true,
+            "shipping_hide": true,
+            "padding_top": 4,
+            "padding_bottom": 4
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "label_style": "body",
+            "font_size": 18,
+            "font_style": "normal",
+            "swatchType": "variantImage",
+            "optionName": "Color",
+            "swatchStyle": "square-round-corners",
+            "swatchSize": 62,
+            "swatchHeight": 62,
+            "size_trigger": "Size",
+            "chart_id": "Size Chart",
+            "size_page": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {
+            "enable_quantity_discounts": false,
+            "headline": "BUNDLE & SAVE",
+            "txt_size_head_qb": 18,
+            "sub_headline": "This offer is for limited time only",
+            "txt_size_subhead_qb": 12,
+            "background_top_qb": "#ffffff",
+            "background_top_text_qb": "#212121",
+            "background_qb": "#ffffff",
+            "border_qb": "#000000",
+            "check_bg_qb": "#e9ecef",
+            "check_border_qb": "#000000",
+            "check_dot": "#000000",
+            "hover_bg_qb": "#ffffff",
+            "hover_border_qb": "#000000",
+            "badge_qb": "#000000",
+            "badge_qb_text": "#ffffff",
+            "compare_price": "#000000",
+            "qb_border_wd": 2,
+            "qb_border": 4,
+            "padding_top": 20,
+            "padding_bottom": 20,
+            "preselected": "option_1",
+            "display_badge": "none",
+            "badge_text": "Most Popular",
+            "option_1_quantity": 1,
+            "option_1_label": "",
+            "option_1_benefit": "",
+            "option_1_caption": "You save [amount]",
+            "option_1_discount_type": "none",
+            "option_1_percentage_off": 0,
+            "option_1_fixed_amount_off": "0",
+            "option_2_quantity": 2,
+            "option_2_label": "",
+            "option_2_benefit": "",
+            "option_2_caption": "Only [item_price] per Item",
+            "option_2_discount_type": "none",
+            "option_2_percentage_off": 0,
+            "option_2_fixed_amount_off": "0",
+            "option_3_quantity": 3,
+            "option_3_label": "",
+            "option_3_benefit": "",
+            "option_3_caption": "You save [amount]",
+            "option_3_discount_type": "none",
+            "option_3_percentage_off": 0,
+            "option_3_fixed_amount_off": "0",
+            "option_4_quantity": 4,
+            "option_4_label": "",
+            "option_4_benefit": "",
+            "option_4_caption": "You save [amount]",
+            "option_4_discount_type": "none",
+            "option_4_percentage_off": 0,
+            "option_4_fixed_amount_off": "0"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_full_button": true,
+            "lm_main_button": "#744c26",
+            "lm_main_button_gr": "",
+            "lm_main_text": "#ffffff",
+            "lm_button_animation": "soft",
+            "show_gift_card_recipient": true,
+            "skip_cart": false,
+            "cart_text": ""
+          }
+        },
+        "promo_slide_8CpDYK": {
+          "type": "promo-slide",
+          "disabled": true,
+          "settings": {
+            "block_heading": "Nourished and youthful!",
+            "text_1": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store. ★★★★★</p>",
+            "show_slide_2": true,
+            "block_heading_2": "Smooth and refreshed.",
+            "text_2": "<p>This product has transformed my skin! It’s never felt so smooth and refreshed.</p>",
+            "show_slide_3": true,
+            "block_heading_3": "Game-changer",
+            "text_3": "<p>A game-changer for my skincare routine. My complexion is brighter and clearer.</p>",
+            "color_scheme": "accent-2",
+            "slide_padding": 20,
+            "show_border": true,
+            "border_color": "#e4e4e4",
+            "slide_wrapper_radius": 6,
+            "slide_img_size": 60,
+            "slide_img_radius": 100,
+            "head_size": 12,
+            "text_size": 12,
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "ad4a2bc2-8dd2-4105-9923-5bd7d66f77f3": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "color_scheme": "background-1",
+            "icon_font_size": 11,
+            "icon_1": "box",
+            "heading_1": "<strong>FREE SHIPPING WORLDWIDE</strong>",
+            "icon_2": "return",
+            "heading_2": "<strong>14 DAY RETURNS</strong>",
+            "icon_3": "chat_bubble",
+            "heading_3": "<strong>24/7 Customer Support</strong>"
+          }
+        },
+        "collapsible_tab_description": {
+          "type": "collapsible_description",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "",
+            "page": ""
+          }
+        },
+        "collapsible_tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Shipping Policy",
+            "icon": "none",
+            "content": "<p>Shipping takes around 14 business days. All orders include tracked shipping.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_return": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Return Policy",
+            "icon": "none",
+            "content": "<p>Your satisfaction is our priority. Return within 14 days.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_customer_service": {
+          "type": "collapsible_tab",
+          "settings": {
+            "open_first_collapsible_row": false,
+            "heading": "Customer Service",
+            "icon": "none",
+            "content": "<p>Need help? Our friendly team is just an email away at <a href=\"mailto:support@glowwmint.in\">support@glowwmint.in</a>.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_mhcn3t",
+        "testimonial_images_dwVMnc",
+        "2fead2d5-7a3f-49d9-bacf-1d813be9861e",
+        "title_JizAxD",
+        "8f8d8903-27e7-4cac-99c4-ec1b60b7f309",
+        "promo_iRay6a",
+        "promo_H7CMnc",
+        "promo_MiFPrA",
+        "promo_EhjWkh",
+        "auto_tabs_epeaKh",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "description",
+        "buy_buttons",
+        "promo_slide_8CpDYK",
+        "ad4a2bc2-8dd2-4105-9923-5bd7d66f77f3",
+        "collapsible_tab_description",
+        "collapsible_tab_shipping",
+        "collapsible_tab_return",
+        "collapsible_tab_customer_service"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "show_feature_media": false,
+        "color_scheme": "",
+        "show_container": true,
+        "container_radius": 10,
+        "container_padding": 30,
+        "container_color": "#ffffff",
+        "container_border_color": "#D8EFE2",
+        "container_text": "",
+        "container_text_bg": "#212121",
+        "container_text_txt": "#ffffff",
+        "show_container_mb": true,
+        "container_padding_mb": 20,
+        "container_radius_mb": 8,
+        "container_color_mb": "#ffffff",
+        "container_border_color_mb": "#D8EFE2",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail",
+        "thumbnail_size": 70,
+        "thumbnail_radius": 4,
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "show",
+        "show_full_image": true,
+        "first_image_size": 100,
+        "second_image_size": 0,
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "padding_top": 8,
+        "padding_bottom": 16,
+        "padding_top_mb": 0,
+        "padding_bottom_mb": 12
+      }
+    },
+    "sshop_video_quick_shop_qL3Dfh": {
+      "type": "sshop-video-quick-shop",
+      "blocks": {
+        "clip_Ct9jVY": {
+          "type": "clip",
+          "settings": {
+            "show_card": true,
+            "direct_video_url": "https://shopselvori.com/cdn/shop/videos/c/vp/4949c2b5bc854397a1fd163bbbffce04/4949c2b5bc854397a1fd163bbbffce04.HD-720p-1.6Mbps-101564151.mp4?v=0",
+            "poster_url": "https://shopselvori.com/cdn/shop/files/preview_images/4949c2b5bc854397a1fd163bbbffce04.thumbnail.0000000000.jpg?v=1794841019&width=720",
+            "product": "selvori-deep-moisturizing-facial-wash",
+            "box_eyebrow": "Product clip",
+            "box_text": ""
+          }
+        },
+        "clip_HtgAxb": {
+          "type": "clip",
+          "settings": {
+            "show_card": true,
+            "direct_video_url": "https://shopselvori.com/cdn/shop/videos/c/vp/e2635da65f914b41a3bd03dc26d035c1/e2635da65f914b41a3bd03dc26d035c1.HD-720p-1.6Mbps-101564154.mp4?v=0",
+            "poster_url": "https://shopselvori.com/cdn/shop/files/preview_images/e2635da65f914b41a3bd03dc26d035c1.thumbnail.0000000000.jpg?v=1794841025&width=720",
+            "product": "selvori-deep-moisturizing-facial-wash",
+            "box_eyebrow": "Product clip",
+            "box_text": ""
+          }
+        },
+        "clip_xzyhqE": {
+          "type": "clip",
+          "settings": {
+            "show_card": true,
+            "direct_video_url": "https://shopselvori.com/cdn/shop/videos/c/vp/4c45428d669e4626aebdea356e7ab219/4c45428d669e4626aebdea356e7ab219.HD-720p-1.6Mbps-101564153.mp4?v=0",
+            "poster_url": "https://shopselvori.com/cdn/shop/files/preview_images/4c45428d669e4626aebdea356e7ab219.thumbnail.0000000000.jpg?v=1794841027&width=720",
+            "product": "selvori-deep-moisturizing-facial-wash",
+            "box_eyebrow": "Product clip",
+            "box_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "clip_Ct9jVY",
+        "clip_HtgAxb",
+        "clip_xzyhqE"
+      ],
+      "name": "SShop:Video Quick Shop",
+      "settings": {
+        "show_head": true,
+        "eyebrow": "",
+        "headline": "See the Deep Moisturizing Facial Wash in action",
+        "subhead": "Watch the texture, application, and finish up close.",
+        "head_align": "center",
+        "font_head": "assistant_n7",
+        "head_size": 42,
+        "head_size_mobile": 28,
+        "per_view": 4,
+        "per_view_mobile": 1.2,
+        "card_gap": 16,
+        "card_aspect": "9 / 16",
+        "card_radius": 14,
+        "show_arrows": true,
+        "arrow_size": 40,
+        "arrow_size_mobile": 34,
+        "arrow_bg": "#FFFFFF",
+        "arrow_ink": "#15522F",
+        "autoplay": false,
+        "show_sound": true,
+        "show_play": true,
+        "show_duration": false,
+        "buy_layout": "bleed",
+        "atc_label": "Add to cart",
+        "added_label": "Added",
+        "sold_label": "Sold out",
+        "canvas_clear": false,
+        "canvas_color": "#F4FAF6",
+        "text_color": "#15522F",
+        "accent_color": "#8EC9A8",
+        "button_bg": "#15522F",
+        "button_ink": "#FFFFFF",
+        "line_color": "#F0D9DD",
+        "width_mode": "standard",
+        "pad_inline": 24,
+        "pad_top": 48,
+        "pad_bottom": 48,
+        "sshop_font_source": "theme",
+        "sshop_heading_font": "assistant_n4",
+        "sshop_body_font": "assistant_n4"
+      }
+    },
+    "ebd38537-357b-4b9d-94d3-8480c1f8694b": {
+      "type": "random-number",
+      "settings": {
+        "layout": "full_bleed",
+        "color_scheme": "background-2",
+        "pill_color": "#0fd68f",
+        "fomo_border": 6,
+        "fomo_border_color": "#D8EFE2",
+        "fomo_min": 8,
+        "fomo_max": 16,
+        "fomo_speed": 3,
+        "fomo_text_before": "<strong>[Limited stock]</strong>",
+        "number_bold": true,
+        "fomo_text_after": "Peoples are checking out right now",
+        "text_alignment": "center",
+        "padding_top": 8,
+        "padding_bottom": 8,
+        "margin_top": 0,
+        "margin_bottom": 0
+      },
+      "disabled": true
+    },
+    "orca_dual_landing": {
+      "type": "orca-dual-landing",
+      "settings": {
+        "force_show": false,
+        "hide_desktop_banners_on_mobile": true,
+        "show_hero": true,
+        "show_stats": true,
+        "show_highlights": true,
+        "show_story": true,
+        "show_routine": true,
+        "show_comparison": true,
+        "show_faq": true,
+        "show_cta": true
+      },
+      "disabled": true
+    },
+    "pdp_feature_story": {
+      "type": "pdp-feature-story",
+      "settings": {
+        "eyebrow_1": "THE CONCERN",
+        "heading_1": "Clean skin shouldn't feel tight",
+        "paragraph_1_1": "Harsh cleansers can strip away moisture along with the dirt, leaving skin squeaky, tight, and uncomfortable.",
+        "paragraph_1_2": "This moisturizing facial wash lifts away impurities and the day's buildup while helping skin stay hydrated, so your face feels fresh and soft after every rinse.",
+        "eyebrow_2": "THE ROUTINE",
+        "heading_2": "A gentle first step, morning and night",
+        "paragraph_2_1": "Dispense the foam, massage it over damp skin, and rinse with lukewarm water.",
+        "paragraph_2_2": "Follow with your toner, serum, and moisturizer. Gentle enough for everyday use on all skin types, including sensitive skin.",
+        "card_bg_color": "#F4FAF6",
+        "eyebrow_color": "#15522F",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "orca_testimonials_pdp": {
+      "type": "orca-testimonials",
+      "settings": {
+        "eyebrow": "Real Customer Reviews",
+        "title": "What Our Customers Are Saying",
+        "description": "Authentic experiences from daily users.",
+        "heading_size": "h2",
+        "speed": 40,
+        "color_scheme": "background-1",
+        "accent": "#2a5bff",
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "disabled": true
+    },
+    "orca_faq_pdp": {
+      "type": "orca-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Shipping takes around 14 business days. All orders include tracked shipping.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return & refund policy?",
+            "answer": "<p>We offer a 14-day return policy for unused items in their original packaging. Contact our customer support team at <a href=\"mailto:support@glowwmint.in\">support@glowwmint.in</a> and we will guide you through the return and refund process.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Are payments safe and secure?",
+            "answer": "<p>Yes, all payments are 100% safe and secure. We use encrypted SSL checkout supporting major credit cards, PayPal, and trusted payment providers.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I contact customer support?",
+            "answer": "<p>Our customer support team is available 24/7. You can reach out to us anytime through our Contact page or email us directly at <a href=\"mailto:support@glowwmint.in\">support@glowwmint.in</a>, and we will be happy to help.</p>"
+          }
+        },
+        "product_q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it twice a day?",
+            "answer": "<p>Yes. It is designed for daily use, morning and evening.</p>"
+          }
+        },
+        "product_q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it suitable for sensitive skin?",
+            "answer": "<p>Yes. The formula is gentle and suitable for all skin types, including sensitive skin. If your skin is very reactive, patch-test first.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "product_q_1",
+        "product_q_2",
+        "question_1",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "eyebrow": "FAQ",
+        "title": "Frequently Asked Questions",
+        "description": "Have questions? Everything you need to know about our products & service.",
+        "heading_size": "h1",
+        "open_first": true,
+        "color_scheme": "background-1",
+        "accent": "#15522F",
+        "padding_top": 56,
+        "padding_bottom": 48
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "collection_text_alignment": "center",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_no_crop": false,
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "enable_quick_desc": false,
+        "quick_desc_legth": 90,
+        "quick_desc_size": 14,
+        "enable_quick_add": true,
+        "show_secondary_add": false,
+        "show_scroll_tags": false,
+        "columns_mobile": "2",
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    },
+    "41eff030-bfe6-4439-9af3-bc24e7cb0559": {
+      "type": "custom-fonts",
+      "blocks": {
+        "abd19213-10d7-45b5-b8e0-532450e7ddab": {
+          "type": "image",
+          "settings": {
+            "name": "customfont",
+            "custom_font_weight": "none",
+            "custom_font_style": "none",
+            "custom_font_url": "",
+            "apply_h1": true,
+            "apply_h2": true,
+            "apply_h3": true,
+            "apply_h4": true,
+            "apply_h5": true,
+            "apply_h6": true,
+            "apply_span": true,
+            "apply_p": true,
+            "apply_custom": ""
+          }
+        }
+      },
+      "block_order": [
+        "abd19213-10d7-45b5-b8e0-532450e7ddab"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable": true
+      }
+    },
+    "glow_landing": {
+      "type": "glow-landing",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Best for",
+            "value": "All skin types"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Format",
+            "value": "Pump foam cleanser"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "When",
+            "value": "Morning & night"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Step",
+            "value": "Step 1: cleanse"
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bubbles",
+            "title": "Deep, gentle cleansing",
+            "text": "Lifts away dirt, oil, and everyday impurities from the skin's surface."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "droplet",
+            "title": "Moisture-friendly formula",
+            "text": "Helps prevent that tight, dry feeling after cleansing."
+          }
+        },
+        "benefit_7": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Suitable for sensitive skin",
+            "text": "A gentle formula made for all skin types."
+          }
+        },
+        "benefit_8": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Fresh, soft finish",
+            "text": "Leaves skin feeling clean, smooth, and ready for the rest of your routine."
+          }
+        },
+        "step_9": {
+          "type": "step",
+          "settings": {
+            "title": "Wet",
+            "text": "Splash your face with lukewarm water."
+          }
+        },
+        "step_10": {
+          "type": "step",
+          "settings": {
+            "title": "Lather",
+            "text": "Dispense the foam into your palm and massage it gently over your face for 30 to 60 seconds, avoiding the eyes."
+          }
+        },
+        "step_11": {
+          "type": "step",
+          "settings": {
+            "title": "Rinse",
+            "text": "Rinse thoroughly, pat dry, and continue with your skincare routine."
+          }
+        },
+        "problem_cleanser_1": {
+          "type": "problem_solution",
+          "settings": {
+            "problem_title": "Tight, squeaky feeling after washing",
+            "problem_text": "Harsh sulfates strip away skin’s natural lipid barrier, leaving skin feeling parched and uncomfortable.",
+            "solution_title": "Barrier-preserving amino cleanse",
+            "solution_text": "Mild amino acid lather cleanses thoroughly while keeping essential moisture balanced and intact."
+          }
+        },
+        "problem_cleanser_2": {
+          "type": "problem_solution",
+          "settings": {
+            "problem_title": "Stubborn daily buildup & clogged pores",
+            "problem_text": "Incomplete cleansing leaves residual oils, sunscreen, and daily pollutants trapped in pores.",
+            "solution_title": "Effortless purification",
+            "solution_text": "Rich micro-bubbles lift away everyday impurities cleanly without tugging or stripping the skin."
+          }
+        },
+        "routine_cleanser_1": {
+          "type": "routine_step",
+          "settings": {
+            "step_badge": "Step 01",
+            "title": "Cleanse",
+            "product_name": "Gentle Facial Wash",
+            "text": "Lather with lukewarm water, gently massaging over damp skin for 60 seconds."
+          }
+        },
+        "routine_cleanser_2": {
+          "type": "routine_step",
+          "settings": {
+            "step_badge": "Step 02",
+            "title": "Tone & Prep",
+            "product_name": "Hydrating Skin Toner",
+            "text": "Pat lightly into skin to balance pH and prep pores for optimal absorption."
+          }
+        },
+        "routine_cleanser_3": {
+          "type": "routine_step",
+          "settings": {
+            "step_badge": "Step 03",
+            "title": "Treat & Nourish",
+            "product_name": "Concentrated Ampoule",
+            "text": "Press 2–3 drops onto face and neck to deliver targeted bio-actives."
+          }
+        },
+        "routine_cleanser_4": {
+          "type": "routine_step",
+          "settings": {
+            "step_badge": "Step 04",
+            "title": "Moisturize",
+            "product_name": "Barrier Comfort Cream",
+            "text": "Smooth over skin to lock in deep hydration throughout the day."
+          }
+        },
+        "routine_cleanser_5": {
+          "type": "routine_step",
+          "settings": {
+            "step_badge": "Step 05",
+            "title": "Protect",
+            "product_name": "Daily Sunscreen SPF",
+            "text": "Apply as the final daytime step for complete UV defense."
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "benefit_5",
+        "benefit_6",
+        "benefit_7",
+        "benefit_8",
+        "step_9",
+        "step_10",
+        "step_11",
+        "problem_cleanser_1",
+        "problem_cleanser_2",
+        "routine_cleanser_1",
+        "routine_cleanser_2",
+        "routine_cleanser_3",
+        "routine_cleanser_4",
+        "routine_cleanser_5"
+      ],
+      "settings": {
+        "eyebrow": "Deep Moisturizing Facial Wash",
+        "heading": "A fresh, comfortable clean every day",
+        "intro": "<p>Deep-cleansing yet moisturizing, this facial wash leaves your complexion clean, refreshed, and balanced instead of dry.</p>",
+        "background": "white",
+        "benefits_heading": "Why you'll love it",
+        "ingredients_heading": "Key ingredients",
+        "steps_heading": "How to use",
+        "note": "<p>Avoid direct contact with the eyes. If contact occurs, rinse well with water.</p>",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "problems_heading": "Targeted Cleansing Solutions",
+        "routine_heading": "The Complete K-Beauty Ritual"
+      }
+    },
+    "glow_cta": {
+      "type": "glow-cta",
+      "settings": {
+        "eyebrow": "Your new daily cleanse",
+        "heading": "Clean, fresh skin without the tight feeling",
+        "text": "<p>A deep-cleansing, moisturizing facial wash for every skin type.</p>",
+        "button_label": "Add to cart",
+        "variant_button_label": "Choose your option",
+        "reassurance": "Secure checkout · Quality-checked orders · Tracked delivery",
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "pdp_feature_story",
+    "sshop_video_quick_shop_qL3Dfh",
+    "glow_landing",
+    "orca_faq_pdp",
+    "glow_cta",
+    "related-products",
+    "ebd38537-357b-4b9d-94d3-8480c1f8694b",
+    "orca_dual_landing",
+    "orca_testimonials_pdp",
+    "41eff030-bfe6-4439-9af3-bc24e7cb0559"
+  ]
+}

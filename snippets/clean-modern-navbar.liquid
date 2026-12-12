@@ -1,0 +1,1338 @@
+{% comment %}
+  Clean Modern Navbar Component
+  Links: Home -> Categories (dropdown) -> All Products -> Contact
+  Centered Logo | Search, Account & Cart on right | Mobile slide-out drawer with search and back button
+{% endcomment %}
+
+<style>
+  :root {
+    --clean-nav-brand: #15522F;
+    --clean-nav-brand-hover: #2E7D52;
+    --clean-nav-text: #111827;
+    --clean-nav-text-muted: #6b7280;
+    --clean-nav-border: #e5e7eb;
+    --clean-nav-bg: #ffffff;
+    --clean-nav-height: 76px;
+    --clean-nav-font: inherit;
+  }
+
+  .clean-navbar-sticky-wrapper {
+    position: relative;
+    width: 100%;
+    z-index: 999;
+    background: var(--clean-nav-bg);
+    border-bottom: 1px solid var(--clean-nav-border);
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  .clean-navbar-sticky-wrapper.is-scrolled {
+    box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.08);
+  }
+
+  .clean-navbar {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: var(--clean-nav-height);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  /* Left: Desktop Nav Links */
+  .clean-nav__left-zone {
+    display: flex;
+    align-items: center;
+  }
+
+  .clean-nav__desktop-links {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .clean-nav__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .clean-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--clean-nav-text);
+    text-decoration: none !important;
+    border: none !important;
+    padding: 0.6rem 0.35rem;
+    transition: color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+    background: transparent;
+    line-height: 1.4;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .clean-nav__link:hover {
+    color: var(--clean-nav-brand);
+    text-decoration: none !important;
+  }
+
+  .clean-nav__link.is-active {
+    color: var(--clean-nav-brand);
+    font-weight: 650;
+    text-decoration: none !important;
+  }
+
+  .clean-nav__cat-icon {
+    display: inline-flex;
+    align-items: center;
+    color: currentColor;
+    flex-shrink: 0;
+  }
+
+  .clean-nav__caret-icon {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .clean-nav__item.has-dropdown:hover .clean-nav__caret-icon,
+  .clean-nav__item.has-dropdown.is-open .clean-nav__caret-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Desktop Dropdown Menu */
+  .clean-nav__dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 260px;
+    background: #ffffff;
+    border: 1px solid var(--clean-nav-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    padding: 0.6rem 0;
+    list-style: none;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 1050;
+  }
+
+  .clean-nav__item.has-dropdown:hover .clean-nav__dropdown,
+  .clean-nav__item.has-dropdown.is-open .clean-nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .clean-nav__dropdown-item {
+    margin: 0;
+    padding: 0;
+  }
+
+  .clean-nav__dropdown-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.4rem;
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--clean-nav-text);
+    text-decoration: none !important;
+    transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+  }
+
+  .clean-nav__dropdown-link:hover {
+    background: #f8fafc;
+    color: var(--clean-nav-brand);
+    padding-left: 1.6rem;
+    text-decoration: none !important;
+  }
+
+  /* Center: Logo */
+  .clean-nav__logo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .clean-nav__logo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    color: var(--clean-nav-text);
+  }
+
+  .clean-nav__logo-img {
+    max-height: 54px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .clean-nav__logo-text {
+    font-size: 2.7rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #15522F;
+    text-decoration: none !important;
+    font-family: var(--font-heading-family, "Playfair Display", Georgia, serif);
+  }
+
+  /* Right: Icons */
+  .clean-nav__right-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+  }
+
+  .clean-nav__action-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--clean-nav-text);
+    text-decoration: none !important;
+    padding: 0;
+    border-radius: 9999px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .clean-nav__action-btn:hover,
+  .clean-nav__action-btn.is-active {
+    color: var(--clean-nav-brand);
+    background-color: #f3f4f6;
+    text-decoration: none !important;
+    transform: translateY(-1px);
+  }
+
+  .clean-nav__action-btn svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .clean-nav__badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 9999px;
+    background: #D8EFE2;
+    color: #15522F;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+
+  /* Search Dropdown Panel */
+  .clean-nav__search-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid var(--clean-nav-border);
+    box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.12);
+    padding: 1.25rem 1.5rem;
+    box-sizing: border-box;
+    display: none;
+    z-index: 1000;
+  }
+
+  .clean-nav__search-panel.is-open {
+    display: block;
+    animation: cleanNavSlideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes cleanNavSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .clean-nav__search-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .clean-nav__search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .clean-nav__search-input-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .clean-nav__search-icon-inside {
+    position: absolute;
+    left: 1.1rem;
+    color: var(--clean-nav-text-muted);
+    pointer-events: none;
+  }
+
+  .clean-nav__search-input {
+    width: 100%;
+    height: 52px;
+    padding: 0 3rem 0 3.2rem;
+    font-size: 1.5rem;
+    color: var(--clean-nav-text);
+    background: #f8fafc;
+    border: 1.5px solid var(--clean-nav-border);
+    border-radius: 9999px;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .clean-nav__search-input:focus {
+    background: #ffffff;
+    border-color: #15522F;
+    box-shadow: 0 0 0 3px rgba(21, 82, 47, 0.12);
+  }
+
+  .clean-nav__search-submit {
+    height: 52px;
+    padding: 0 1.8rem;
+    border-radius: 9999px;
+    background: #D8EFE2;
+    color: #15522F;
+    font-size: 1.45rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .clean-nav__search-submit:hover {
+    background: #8EC9A8;
+    color: #15522F;
+    transform: translateY(-1px);
+  }
+
+  .clean-nav__search-quick-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 1.35rem;
+    padding-left: 0.4rem;
+  }
+
+  .clean-nav__search-quick-label {
+    color: var(--clean-nav-text-muted);
+    font-weight: 500;
+  }
+
+  .clean-nav__search-tag {
+    background: #f1f5f9;
+    border: 1px solid transparent;
+    color: var(--clean-nav-text);
+    padding: 0.35rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .clean-nav__search-tag:hover {
+    background: #e2e8f0;
+    color: #15522F;
+  }
+
+  /* Mobile Elements */
+  .clean-nav__mobile-trigger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--clean-nav-text);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+  }
+
+  .clean-nav__mobile-trigger:hover {
+    background-color: #f3f4f6;
+  }
+
+  /* Mobile Drawer Overlay */
+  .clean-nav__drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 1999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .clean-nav__drawer-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Mobile Slide-out Drawer */
+  .clean-nav__drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(85vw, 360px);
+    height: 100%;
+    background: #ffffff;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    z-index: 2000;
+    transform: translateX(-100%);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .clean-nav__drawer.is-active {
+    transform: translateX(0);
+  }
+
+  .clean-nav__drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--clean-nav-border);
+  }
+
+  .clean-nav__drawer-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--clean-nav-text);
+    margin: 0;
+    font-family: var(--font-heading-family, "Playfair Display", Georgia, serif);
+  }
+
+  .clean-nav__drawer-close {
+    background: transparent;
+    border: none;
+    color: var(--clean-nav-text-muted);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .clean-nav__drawer-close svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .clean-nav__drawer-close:hover {
+    background: #f3f4f6;
+    color: var(--clean-nav-text);
+  }
+
+  /* Drawer Search Bar */
+  .clean-nav__drawer-search-wrap {
+    padding: 1.2rem 1.4rem 0.6rem;
+  }
+
+  .clean-nav__drawer-search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .clean-nav__drawer-search-icon {
+    position: absolute;
+    left: 1rem;
+    width: 18px;
+    height: 18px;
+    color: var(--clean-nav-text-muted);
+    pointer-events: none;
+  }
+
+  .clean-nav__drawer-search-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 1rem 0 2.8rem;
+    border-radius: 10px;
+    border: 1px solid var(--clean-nav-border);
+    background: #f8fafc;
+    font-size: 1.45rem;
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .clean-nav__drawer-search-input:focus {
+    border-color: #15522F;
+    background: #ffffff;
+  }
+
+  /* Drawer Slider */
+  .clean-nav__drawer-content-slider {
+    position: relative;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .clean-nav__drawer-panel {
+    padding: 1rem 1.25rem;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .clean-nav__drawer-panel--main {
+    position: relative;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .clean-nav__drawer.show-submenu .clean-nav__drawer-panel--main {
+    opacity: 0;
+    transform: translateX(-25%);
+    pointer-events: none;
+  }
+
+  .clean-nav__drawer-panel--sub {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+  }
+
+  .clean-nav__drawer.show-submenu .clean-nav__drawer-panel--sub {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .clean-nav__drawer-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: none;
+    border: none;
+    padding: 0.6rem 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--clean-nav-brand);
+    cursor: pointer;
+  }
+
+  .clean-nav__drawer-back:hover {
+    text-decoration: underline;
+  }
+
+  .clean-nav__drawer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .clean-nav__drawer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 0.8rem;
+    font-size: 1.6rem;
+    font-weight: 550;
+    color: var(--clean-nav-text);
+    text-decoration: none !important;
+    border-radius: 10px;
+    transition: background 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .clean-nav__drawer-link:hover,
+  .clean-nav__drawer-link.is-active {
+    color: var(--clean-nav-brand);
+    background: #f8fafc;
+    text-decoration: none !important;
+  }
+
+  .clean-nav__drawer-footer {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--clean-nav-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* Responsive Rules */
+  @media screen and (max-width: 989px) {
+    :root {
+      --clean-nav-height: 64px;
+    }
+
+    .clean-nav__desktop-links {
+      display: none !important;
+    }
+
+    .clean-nav__mobile-trigger {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+    }
+
+    .clean-nav__mobile-trigger svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .clean-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1.2rem;
+      height: var(--clean-nav-height);
+    }
+
+    .clean-nav__left-zone {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .clean-nav__logo-wrapper {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: calc(100% - 150px);
+      text-align: center;
+      z-index: 1;
+    }
+
+    .clean-nav__logo-text {
+      font-size: 2.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .clean-nav__logo-img {
+      max-height: 42px;
+    }
+
+    .clean-nav__right-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .clean-nav__action-btn {
+      width: 42px;
+      height: 42px;
+    }
+
+    .clean-nav__action-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .clean-nav__action-btn--account {
+      display: none !important;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .clean-nav__mobile-trigger,
+    .clean-nav__drawer-overlay,
+    .clean-nav__drawer {
+      display: none !important;
+    }
+  }
+</style>
+
+<div class="clean-navbar-sticky-wrapper" id="cleanNavbarSticky">
+  <nav class="clean-navbar" aria-label="Main Navigation">
+    
+    <!-- Left Zone: Mobile Hamburger (mobile) OR Desktop Navigation Links -->
+    <div class="clean-nav__left-zone">
+      <button
+        type="button"
+        class="clean-nav__mobile-trigger"
+        id="cleanNavMobileOpen"
+        aria-label="Open menu"
+        aria-controls="cleanNavDrawer"
+        aria-expanded="false"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Desktop Links (Home -> Categories -> All Products -> Contact) -->
+      <ul class="clean-nav__desktop-links" role="list">
+        <!-- 1. Home -->
+        <li class="clean-nav__item">
+          <a
+            href="{{ routes.root_url }}"
+            class="clean-nav__link{% if request.path == routes.root_url or request.path == '/' %} is-active{% endif %}"
+            {% if request.path == routes.root_url or request.path == '/' %}aria-current="page"{% endif %}
+          >
+            Home
+          </a>
+        </li>
+
+        <!-- 2. Categories with SVG Icon and Dropdown -->
+        <li class="clean-nav__item has-dropdown" id="cleanNavCategoriesDesktop">
+          <button
+            type="button"
+            class="clean-nav__link clean-nav__cat-btn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <!-- Categories SVG Icon -->
+            <svg class="clean-nav__cat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Categories</span>
+            <!-- Caret Arrow -->
+            <svg class="clean-nav__caret-icon" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 1L5 5L9 1"/>
+            </svg>
+          </button>
+
+          <!-- Dropdown List -->
+          <ul class="clean-nav__dropdown" role="menu">
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="{{ routes.collections_url }}" class="clean-nav__dropdown-link" role="menuitem" style="font-weight: 600; color: var(--clean-nav-brand);">
+                <span>View All Collections</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="/collections/korean-beauty" class="clean-nav__dropdown-link" role="menuitem">
+                <span>Korean Beauty</span>
+              </a>
+            </li>
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="/collections/cosmetics" class="clean-nav__dropdown-link" role="menuitem">
+                <span>Cosmetics</span>
+              </a>
+            </li>
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="/collections/skincare" class="clean-nav__dropdown-link" role="menuitem">
+                <span>Skincare</span>
+              </a>
+            </li>
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="/collections/serums-boosters" class="clean-nav__dropdown-link" role="menuitem">
+                <span>Serums & Boosters</span>
+              </a>
+            </li>
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="/collections/cleansers-toners" class="clean-nav__dropdown-link" role="menuitem">
+                <span>Cleansers & Toners</span>
+              </a>
+            </li>
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="/collections/creams-moisturizers" class="clean-nav__dropdown-link" role="menuitem">
+                <span>Creams & Moisturizers</span>
+              </a>
+            </li>
+            <li class="clean-nav__dropdown-item" role="none">
+              <a href="/collections/sun-protection" class="clean-nav__dropdown-link" role="menuitem">
+                <span>Sun Protection</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- 3. All Products -->
+        <li class="clean-nav__item">
+          <a
+            href="{{ routes.all_products_collection_url }}"
+            class="clean-nav__link{% if request.path == routes.all_products_collection_url or request.path == '/collections/all' %} is-active{% endif %}"
+            {% if request.path == routes.all_products_collection_url or request.path == '/collections/all' %}aria-current="page"{% endif %}
+          >
+            All Products
+          </a>
+        </li>
+
+        <!-- 4. Contact Us -->
+        <li class="clean-nav__item">
+          <a
+            href="/pages/contact"
+            class="clean-nav__link{% if request.path == '/pages/contact' %} is-active{% endif %}"
+            {% if request.path == '/pages/contact' %}aria-current="page"{% endif %}
+          >
+            Contact Us
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Center Zone: Centered Logo -->
+    <div class="clean-nav__logo-wrapper">
+      <a href="{{ routes.root_url }}" class="clean-nav__logo-link" aria-label="{{ shop.name | default: 'GlowwMint' }}">
+        {%- if settings.logo != blank -%}
+          {%- assign logo_alt = settings.logo.alt | default: shop.name | default: 'GlowwMint' | escape -%}
+          <img
+            src="{{ settings.logo | image_url: width: 360 }}"
+            alt="{{ logo_alt }}"
+            class="clean-nav__logo-img"
+            width="{{ settings.logo_width | default: 130 }}"
+            height="auto"
+            loading="eager"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'glowwmint-logo.png' | asset_url }}"
+            alt="{{ shop.name | default: 'GlowwMint' | escape }}"
+            class="clean-nav__logo-img"
+            width="288"
+            height="158"
+            loading="eager"
+          >
+        {%- endif -%}
+      </a>
+    </div>
+
+    <!-- Right Zone: Search, Account and Cart Icons -->
+    <div class="clean-nav__right-actions">
+      <!-- Search Button -->
+      <button
+        type="button"
+        class="clean-nav__action-btn"
+        id="cleanNavSearchToggle"
+        aria-label="Search"
+        aria-expanded="false"
+        aria-controls="cleanNavSearchPanel"
+      >
+        <svg class="clean-nav__icon-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <svg class="clean-nav__icon-close-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Account Icon -->
+      <a
+        href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+        class="clean-nav__action-btn clean-nav__action-btn--account"
+        aria-label="Account"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
+
+      <!-- Cart Icon with Dynamic Count Bubble -->
+      <a
+        href="{{ routes.cart_url }}"
+        class="clean-nav__action-btn header__icon--cart"
+        id="cart-icon-bubble"
+        aria-label="Cart"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        {%- if cart.item_count > 0 -%}
+          <span class="clean-nav__badge cart-count-bubble" id="cleanNavCartCount">
+            <span aria-hidden="true">{{ cart.item_count }}</span>
+          </span>
+        {%- endif -%}
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- Search Panel Dropdown -->
+  <div class="clean-nav__search-panel" id="cleanNavSearchPanel" aria-hidden="true">
+    <div class="clean-nav__search-inner">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="clean-nav__search-form" id="cleanNavSearchForm">
+        <div class="clean-nav__search-input-wrap">
+          <svg class="clean-nav__search-icon-inside" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            name="q"
+            id="cleanNavSearchInput"
+            class="clean-nav__search-input"
+            placeholder="Search products, ingredients, collections..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+        </div>
+        <button type="submit" class="clean-nav__search-submit">Search</button>
+      </form>
+      <div class="clean-nav__search-quick-tags">
+        <span class="clean-nav__search-quick-label">Popular:</span>
+        <button type="button" class="clean-nav__search-tag" data-tag-val="Collagen">Collagen</button>
+        <button type="button" class="clean-nav__search-tag" data-tag-val="Sunscreen">Sunscreen</button>
+        <button type="button" class="clean-nav__search-tag" data-tag-val="Serum">Serum</button>
+        <button type="button" class="clean-nav__search-tag" data-tag-val="Cleanser">Cleanser</button>
+        <button type="button" class="clean-nav__search-tag" data-tag-val="Eye Patches">Eye Patches</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Slide-out Menu Drawer -->
+<div class="clean-nav__drawer-overlay" id="cleanNavOverlay"></div>
+
+<aside class="clean-nav__drawer" id="cleanNavDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+  <!-- Drawer Header -->
+  <div class="clean-nav__drawer-header">
+    <a href="{{ routes.root_url }}" class="clean-nav__logo-link" aria-label="{{ shop.name | default: 'GlowwMint' }}">
+      {%- if settings.logo != blank -%}
+        <img
+          src="{{ settings.logo | image_url: width: 240 }}"
+          alt="{{ settings.logo.alt | default: shop.name | default: 'GlowwMint' | escape }}"
+          style="max-height: 36px; width: auto; display: block; object-fit: contain;"
+          loading="lazy"
+        >
+      {%- else -%}
+        <img
+          src="{{ 'glowwmint-logo.png' | asset_url }}"
+          alt="{{ shop.name | default: 'GlowwMint' | escape }}"
+          width="288"
+          height="158"
+          style="max-height: 36px; width: auto; display: block; object-fit: contain;"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </a>
+    <button type="button" class="clean-nav__drawer-close" id="cleanNavMobileClose" aria-label="Close menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Drawer Mobile Search -->
+  <div class="clean-nav__drawer-search-wrap">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="clean-nav__drawer-search-form">
+      <svg class="clean-nav__drawer-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        name="q"
+        class="clean-nav__drawer-search-input"
+        placeholder="Search products..."
+        autocomplete="off"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+    </form>
+  </div>
+
+  <!-- Sliding Panels Container -->
+  <div class="clean-nav__drawer-content-slider">
+    
+    <!-- Panel 1: Main Menu -->
+    <div class="clean-nav__drawer-panel clean-nav__drawer-panel--main" id="cleanNavPanelMain">
+      <ul class="clean-nav__drawer-list" role="list">
+        <li>
+          <a href="{{ routes.root_url }}" class="clean-nav__drawer-link{% if request.path == routes.root_url or request.path == '/' %} is-active{% endif %}">
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" class="clean-nav__drawer-link" id="cleanNavOpenSubmenu">
+            <span style="display:flex;align-items:center;gap:0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              Categories
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </li>
+        <li>
+          <a href="{{ routes.all_products_collection_url }}" class="clean-nav__drawer-link{% if request.path == routes.all_products_collection_url or request.path == '/collections/all' %} is-active{% endif %}">
+            <span>All Products</span>
+          </a>
+        </li>
+        <li>
+          <a href="/pages/contact" class="clean-nav__drawer-link{% if request.path == '/pages/contact' %} is-active{% endif %}">
+            <span>Contact Us</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Panel 2: Categories Submenu -->
+    <div class="clean-nav__drawer-panel clean-nav__drawer-panel--sub" id="cleanNavPanelSub">
+      <button type="button" class="clean-nav__drawer-back" id="cleanNavBackToMain">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back to Menu</span>
+      </button>
+
+      <ul class="clean-nav__drawer-list" role="list">
+        <li>
+          <a href="{{ routes.collections_url }}" class="clean-nav__drawer-link" style="font-weight: 600; color: var(--clean-nav-brand);">
+            <span>View All Collections &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/collections/korean-beauty" class="clean-nav__drawer-link">
+            <span>Korean Beauty</span>
+          </a>
+        </li>
+        <li>
+          <a href="/collections/cosmetics" class="clean-nav__drawer-link">
+            <span>Cosmetics</span>
+          </a>
+        </li>
+        <li>
+          <a href="/collections/skincare" class="clean-nav__drawer-link">
+            <span>Skincare</span>
+          </a>
+        </li>
+        <li>
+          <a href="/collections/serums-boosters" class="clean-nav__drawer-link">
+            <span>Serums & Boosters</span>
+          </a>
+        </li>
+        <li>
+          <a href="/collections/cleansers-toners" class="clean-nav__drawer-link">
+            <span>Cleansers & Toners</span>
+          </a>
+        </li>
+        <li>
+          <a href="/collections/creams-moisturizers" class="clean-nav__drawer-link">
+            <span>Creams & Moisturizers</span>
+          </a>
+        </li>
+        <li>
+          <a href="/collections/sun-protection" class="clean-nav__drawer-link">
+            <span>Sun Protection</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Drawer Footer: Account Link -->
+  <div class="clean-nav__drawer-footer">
+    <a
+      href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+      class="clean-nav__drawer-link"
+      style="padding: 0.5rem 0;"
+    >
+      <span style="display:flex;align-items:center;gap:0.6rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        {% if customer %}My Account{% else %}Sign In / Register{% endif %}
+      </span>
+    </a>
+  </div>
+</aside>
+
+<!-- Navbar Interaction Script -->
+<script>
+  (function() {
+    function initCleanNavbar() {
+      var wrapper = document.getElementById('cleanNavbarSticky');
+      var catItem = document.getElementById('cleanNavCategoriesDesktop');
+      var catBtn = catItem ? catItem.querySelector('.clean-nav__cat-btn') : null;
+      var mobileOpen = document.getElementById('cleanNavMobileOpen');
+      var mobileClose = document.getElementById('cleanNavMobileClose');
+      var overlay = document.getElementById('cleanNavOverlay');
+      var drawer = document.getElementById('cleanNavDrawer');
+      var openSubmenu = document.getElementById('cleanNavOpenSubmenu');
+      var backToMain = document.getElementById('cleanNavBackToMain');
+      var searchToggle = document.getElementById('cleanNavSearchToggle');
+      var searchPanel = document.getElementById('cleanNavSearchPanel');
+      var searchInput = document.getElementById('cleanNavSearchInput');
+      var searchForm = document.getElementById('cleanNavSearchForm');
+      var quickTags = document.querySelectorAll('.clean-nav__search-tag');
+
+      // Hide while scrolling down, bring the bar back on scroll up.
+      var header = wrapper ? wrapper.closest('.section-header') : null;
+      var lastY = window.scrollY;
+      var scrollDir = 0;
+      var scrollDistance = 0;
+
+      function headerLockedOpen() {
+        return (drawer && drawer.classList.contains('is-active'))
+          || (searchPanel && searchPanel.classList.contains('is-open'))
+          || (catItem && catItem.classList.contains('is-open'));
+      }
+
+      function showHeader() {
+        if (!header) return;
+        header.classList.remove('shopify-section-header-hidden');
+      }
+
+      function handleScroll() {
+        if (!wrapper) return;
+        var y = Math.max(0, window.scrollY);
+        wrapper.classList.toggle('is-scrolled', y > 20);
+        if (!header) return;
+
+        var height = header.offsetHeight || 76;
+        document.documentElement.style.setProperty('--header-height', height + 'px');
+
+        if (headerLockedOpen() || y <= 8) {
+          header.classList.remove('shopify-section-header-hidden');
+          header.classList.toggle('menu-open', headerLockedOpen());
+          lastY = y;
+          scrollDistance = 0;
+          return;
+        }
+
+        header.classList.remove('menu-open');
+        var delta = y - lastY;
+        lastY = y;
+        if (Math.abs(delta) < 1) return;
+        var dir = delta > 0 ? 1 : -1;
+        if (dir !== scrollDir) {
+          scrollDistance = 0;
+          scrollDir = dir;
+        }
+        scrollDistance += Math.abs(delta);
+        if (scrollDistance < 10) return;
+        if (dir > 0 && y > height) {
+          header.classList.add('shopify-section-header-hidden');
+        } else if (dir < 0) {
+          header.classList.remove('shopify-section-header-hidden');
+        }
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 2. Desktop Categories Click/Hover toggle
+      if (catItem && catBtn) {
+        catBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = catItem.classList.toggle('is-open');
+          catBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (isOpen) showHeader();
+          if (isOpen && searchPanel) {
+            closeSearchPanel();
+          }
+        });
+
+        // Close on click outside
+        document.addEventListener('click', function(e) {
+          if (!catItem.contains(e.target)) {
+            catItem.classList.remove('is-open');
+            catBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // 3. Search Dropdown Toggle
+      function openSearchPanel() {
+        if (!searchPanel) return;
+        showHeader();
+        searchPanel.classList.add('is-open');
+        searchPanel.setAttribute('aria-hidden', 'false');
+        if (searchToggle) {
+          searchToggle.setAttribute('aria-expanded', 'true');
+          searchToggle.classList.add('is-active');
+          var searchIcon = searchToggle.querySelector('.clean-nav__icon-search');
+          var closeIcon = searchToggle.querySelector('.clean-nav__icon-close-search');
+          if (searchIcon) searchIcon.style.display = 'none';
+          if (closeIcon) closeIcon.style.display = 'inline-block';
+        }
+        if (catItem) catItem.classList.remove('is-open');
+        setTimeout(function() {
+          if (searchInput) searchInput.focus();
+        }, 100);
+      }
+
+      function closeSearchPanel() {
+        if (!searchPanel) return;
+        searchPanel.classList.remove('is-open');
+        searchPanel.setAttribute('aria-hidden', 'true');
+        if (searchToggle) {
+          searchToggle.setAttribute('aria-expanded', 'false');
+          searchToggle.classList.remove('is-active');
+          var searchIcon = searchToggle.querySelector('.clean-nav__icon-search');
+          var closeIcon = searchToggle.querySelector('.clean-nav__icon-close-search');
+          if (searchIcon) searchIcon.style.display = 'inline-block';
+          if (closeIcon) closeIcon.style.display = 'none';
+        }
+      }
+
+      if (searchToggle) {
+        searchToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (searchPanel && searchPanel.classList.contains('is-open')) {
+            closeSearchPanel();
+          } else {
+            openSearchPanel();
+          }
+        });
+      }
+
+      // Quick Tags Click
+      quickTags.forEach(function(tag) {
+        tag.addEventListener('click', function() {
+          var val = this.getAttribute('data-tag-val');
+          if (searchInput && val) {
+            searchInput.value = val;
+            if (searchForm) searchForm.submit();
+          }
+        });
+      });
+
+      // Close search on click outside
+      document.addEventListener('click', function(e) {
+        if (searchPanel && searchPanel.classList.contains('is-open')) {
+          if (!searchPanel.contains(e.target) && !searchToggle.contains(e.target)) {
+            closeSearchPanel();
+          }
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          if (catItem) {
+            catItem.classList.remove('is-open');
+            if (catBtn) catBtn.setAttribute('aria-expanded', 'false');
+          }
+          closeSearchPanel();
+          closeMobileDrawer();
+        }
+      });
+
+      // 4. Mobile Drawer Controls
+      function openMobileDrawer() {
+        if (!drawer || !overlay) return;
+        showHeader();
+        closeSearchPanel();
+        drawer.classList.add('is-active');
+        drawer.classList.remove('show-submenu');
+        overlay.classList.add('is-active');
+        drawer.setAttribute('aria-hidden', 'false');
+        if (mobileOpen) mobileOpen.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileDrawer() {
+        if (!drawer || !overlay) return;
+        drawer.classList.remove('is-active');
+        drawer.classList.remove('show-submenu');
+        overlay.classList.remove('is-active');
+        drawer.setAttribute('aria-hidden', 'true');
+        if (mobileOpen) mobileOpen.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      if (mobileOpen) mobileOpen.addEventListener('click', openMobileDrawer);
+      if (mobileClose) mobileClose.addEventListener('click', closeMobileDrawer);
+      if (overlay) overlay.addEventListener('click', closeMobileDrawer);
+
+      // Submenu transitions
+      if (openSubmenu && drawer) {
+        openSubmenu.addEventListener('click', function() {
+          drawer.classList.add('show-submenu');
+        });
+      }
+
+      if (backToMain && drawer) {
+        backToMain.addEventListener('click', function() {
+          drawer.classList.remove('show-submenu');
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCleanNavbar);
+    } else {
+      initCleanNavbar();
+    }
+  })();
+</script>

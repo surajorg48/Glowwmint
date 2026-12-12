@@ -1,0 +1,563 @@
+.orca-featured {
+  --orca-featured-radius: 20px;
+}
+
+.orca-featured__header {
+  max-width: 46rem;
+  margin: 0 auto 3.2rem;
+  text-align: center;
+}
+
+.orca-featured__section-title {
+  margin: 0;
+  color: #15522F;
+  letter-spacing: -0.04em;
+}
+
+.orca-featured .featured-product {
+  align-items: flex-start;
+  column-gap: 5.6rem;
+  row-gap: 3.2rem;
+}
+
+.orca-featured .product__media-wrapper {
+  width: 100%;
+}
+
+.orca-featured .product__media-list {
+  display: block !important;
+}
+
+/* Show only the primary hero image; hide extra thumbnails */
+.orca-featured .product__media-item:not(:first-child) {
+  display: none !important;
+}
+
+.orca-featured .product-media-container,
+.orca-featured .product__media-item,
+.orca-featured .placeholder-svg {
+  border-radius: var(--orca-featured-radius) !important;
+}
+
+.orca-featured .product-media-container {
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: transparent;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+}
+
+.orca-featured .product-media-container .media,
+.orca-featured .product-media-container.constrain-height .media {
+  padding-top: 100%;
+  background: transparent;
+}
+
+.orca-featured .product-media-container .media img,
+.orca-featured .product-media-container .media > img,
+.orca-featured .product-media-container img {
+  border-radius: var(--orca-featured-radius) !important;
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+.orca-featured .global-media-settings {
+  border: 0;
+}
+
+.orca-featured .product__media-icon,
+.orca-featured .product__media-icon--lightbox,
+.orca-featured .product__media-icon--hover {
+  display: none !important;
+}
+
+.orca-featured .placeholder-svg {
+  width: 100%;
+  height: auto;
+  padding: 18%;
+  background: rgba(var(--color-foreground), .04);
+}
+
+.orca-featured .product__info-wrapper {
+  padding: 0 !important;
+}
+
+.orca-featured .product__info-container {
+  max-width: 52rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.orca-featured .product__title {
+  display: block !important;
+  margin: 0 0 1rem 0;
+  color: #15522F;
+  font-size: clamp(2.4rem, 2.8vw, 3.2rem) !important;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.orca-featured .product__title > a,
+.orca-featured .product__title-link {
+  display: inline-block !important;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.orca-featured .product__title-link:hover {
+  color: #15522F !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.orca-featured .product__media-link {
+  display: block;
+  cursor: pointer;
+}
+
+.orca-featured .product__media-link:hover img {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+/* Rating */
+.orca-featured__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #15522F;
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.orca-featured__rating .orca-featured__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #15522F;
+  line-height: 1;
+}
+
+.orca-featured__rating .orca-featured__rating-text {
+  color: #15522F;
+  font-weight: 600;
+  font-size: 1.45rem;
+}
+
+/* FOMO line */
+.orca-featured .lk-fomo-buys {
+  background: #ffffff !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 1.2rem 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 1.3rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: #111111 !important;
+}
+
+.orca-featured .lk-fomo-buys::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #000000;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+  animation: orca-blue-pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes orca-blue-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(0, 0, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+.orca-featured .lk-fomo-buys svg,
+.orca-featured .lk-fomo-buys img {
+  display: none !important;
+}
+
+/* Price row */
+.orca-featured .price {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 1.2rem !important;
+  margin: 0 0 0.8rem 0 !important;
+}
+
+.orca-featured .price__container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.2rem !important;
+}
+
+.orca-featured .price__sale {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 1.2rem !important;
+}
+
+.orca-featured .price-item--regular,
+.orca-featured s.price-item {
+  color: rgba(21, 82, 47, 0.5) !important;
+  font-size: 2.2rem !important;
+  font-weight: 700 !important;
+  text-decoration: line-through !important;
+  letter-spacing: -0.01em !important;
+}
+
+.orca-featured .price-item--sale,
+.orca-featured .price-item--last {
+  color: #15522F !important;
+  font-size: 2.8rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.orca-featured .price__badge-sale,
+.orca-featured [class*="lm-badge"] {
+  background-color: #D8EFE2 !important;
+  color: #15522F !important;
+  border-radius: 999px !important;
+  padding: 0.45rem 1.3rem !important;
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border: none !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.orca-featured .price__badge-sale:not(:empty)::before {
+  content: "+ ";
+}
+
+.orca-featured .price__badge-sale svg {
+  display: none !important;
+}
+
+.orca-featured .price__badge-sold-out {
+  display: none !important;
+}
+
+.orca-featured .product__tax {
+  display: none !important;
+}
+
+/* Payment installments */
+.orca-featured .orca-featured__payment-terms,
+.orca-featured shopify-payment-terms {
+  margin: 0.15rem 0 0.25rem 0 !important;
+  font-size: 1.35rem !important;
+  color: #333333 !important;
+}
+
+.orca-featured__installments-fallback {
+  margin: 0.15rem 0 0.25rem 0;
+  font-size: 1.35rem;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+}
+
+.orca-featured .orca-shop-badge {
+  color: #15522F;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.5rem;
+}
+
+.orca-featured .orca-info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #777;
+  font-size: 10px;
+  color: #777;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Quantity sits directly under the price. Pay-over-time follows it. */
+.orca-featured product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.orca-featured .product-form__quantity {
+  order: 2;
+}
+
+.orca-featured .orca-featured__payment-terms,
+.orca-featured .orca-featured__installments-fallback {
+  order: 3;
+}
+
+.orca-featured .orca-featured__highlights,
+.orca-featured product-info > div:has(.product-form__buttons),
+.orca-featured .product__view-details {
+  order: 4;
+}
+
+/* Quantity Selector above CTA */
+.orca-featured .product-form__quantity {
+  margin: 0.2rem 0 0.6rem 0 !important;
+  padding: 0 !important;
+}
+
+.orca-featured .quantity__label {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: #111111 !important;
+  margin-bottom: 0.3rem !important;
+  display: block !important;
+}
+
+.orca-featured .quantity {
+  border-radius: 8px !important;
+  border: 1px solid #d1d5db !important;
+  background: #ffffff !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  width: 138px !important;
+  overflow: hidden !important;
+}
+
+.orca-featured .quantity:after,
+.orca-featured .quantity:before {
+  display: none !important;
+  box-shadow: none !important;
+}
+
+.orca-featured .quantity__button {
+  width: 42px !important;
+  color: #15522F !important;
+  background: transparent !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.orca-featured .quantity__button:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.orca-featured .quantity__input {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #15522F !important;
+}
+
+/* Buy Buttons: Side-by-Side Dual Buttons */
+.orca-featured .product-form__buttons {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+  max-width: 100% !important;
+  margin: 0 0 1.8rem 0 !important;
+}
+
+.orca-featured .product-form__submit {
+  grid-column: 1 !important;
+  background-color: #D8EFE2 !important;
+  color: #15522F !important;
+  border: none !important;
+  border-radius: 8px !important;
+  min-height: 48px !important;
+  height: 48px !important;
+  padding: 0 1.6rem !important;
+  font-size: 1.55rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.orca-featured .product-form__submit:hover {
+  background-color: #8EC9A8 !important;
+  color: #15522F !important;
+}
+
+.orca-featured .product-form__submit:after,
+.orca-featured .button:after {
+  box-shadow: none !important;
+}
+
+.orca-featured .shopify-payment-button {
+  grid-column: 2 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.orca-featured .shopify-payment-button__button,
+.orca-featured .shopify-payment-button__skeleton,
+.orca-featured [data-shopify="payment-button"] .shopify-payment-button__button {
+  min-height: 48px !important;
+  height: 48px !important;
+  border-radius: 8px !important;
+  background-color: #15522F !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+.orca-featured .shopify-payment-button__button--unbranded {
+  background-color: #15522F !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+}
+
+.orca-featured .shopify-payment-button__more-options {
+  grid-column: 1 / -1 !important;
+  text-align: center !important;
+  margin-top: 0.8rem !important;
+  font-size: 1.25rem !important;
+  color: #555555 !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+}
+
+/* Feature Highlights */
+.orca-featured__highlights {
+  margin: 1.4rem 0 1.2rem 0;
+}
+
+.orca-featured__bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.6rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.orca-featured__bullet-list li {
+  position: relative;
+  padding-left: 1.8rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.4;
+}
+
+.orca-featured__bullet-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  font-size: 2rem;
+  color: #111111;
+  line-height: 1;
+}
+
+.orca-featured__guarantee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #333333;
+  margin: 1.4rem 0 1.8rem 0;
+}
+
+.orca-featured__guarantee-icon {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #333333;
+}
+
+/* View full details link */
+.orca-featured .product__view-details {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 1.55rem !important;
+  font-weight: 700 !important;
+  color: #15522F !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  margin-top: 1.8rem !important;
+  cursor: pointer !important;
+  transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.orca-featured .product__view-details:hover {
+  color: #15522F !important;
+  transform: translateX(4px);
+}
+
+.orca-featured .product__view-details svg {
+  width: 1.4rem;
+  height: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media screen and (min-width: 750px) {
+  .orca-featured .featured-product {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  }
+
+  .orca-featured .product__info-wrapper {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .orca-featured .featured-product {
+    row-gap: 2.4rem;
+  }
+
+  .orca-featured .product__view-details {
+    align-self: center !important;
+    margin-inline: auto !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .orca-featured .product-form__buttons {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .orca-featured .product-form__submit {
+    font-size: 1.4rem !important;
+    padding: 0 0.8rem !important;
+  }
+}
