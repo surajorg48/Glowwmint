@@ -9,53 +9,76 @@
  */
 {
   "sections": {
-    "8501c1ae-8c44-4ae6-9462-f5b4f385fe40": {
-      "type": "slideshow",
+    "glowwmint_hero": {
+      "type": "glowwmint-hero",
       "blocks": {
-        "slide_eTTxaY": {
-          "type": "slide",
+        "concern-1": {
+          "type": "concern",
           "settings": {
-            "image": "shopify://shop_images/Discover_Your_Golden_Glow.png",
-            "image_mob": "shopify://shop_images/Golden_Glow_Skincare_Ritual.png",
-            "asset_image_desktop": "",
-            "asset_image_mobile": "",
-            "caption": "",
-            "block_cap_size": 20,
-            "cap_color": "#222222",
-            "heading": "",
-            "block_head_size-2": 20,
-            "block_head_size-mobile": 20,
-            "block_head_line": 1.4,
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "",
-            "link": "shopify://collections/all",
-            "link-2": "shopify://collections/all",
-            "button_style_secondary": false,
-            "box_align": "middle-center",
-            "show_text_box": false,
-            "text_alignment": "center",
-            "image_overlay_opacity": 0,
-            "color_scheme": "background-1",
-            "text_alignment_mobile": "center",
-            "mobile_box_align": "center",
-            "mobile_text_spacing": 0
+            "label": "Dullness",
+            "link": "/collections/all/concern-dullness",
+            "x": 35,
+            "y": 27,
+            "side": "l"
+          }
+        },
+        "concern-2": {
+          "type": "concern",
+          "settings": {
+            "label": "Tightness",
+            "link": "/collections/all/concern-tightness",
+            "x": 58,
+            "y": 25,
+            "side": "r"
+          }
+        },
+        "concern-3": {
+          "type": "concern",
+          "settings": {
+            "label": "Redness",
+            "link": "/collections/all/concern-redness",
+            "x": 68,
+            "y": 51,
+            "side": "r"
+          }
+        },
+        "concern-4": {
+          "type": "concern",
+          "settings": {
+            "label": "Breakouts",
+            "link": "/collections/all/concern-breakouts",
+            "x": 41,
+            "y": 67,
+            "side": "l"
           }
         }
       },
       "block_order": [
-        "slide_eTTxaY"
+        "concern-1",
+        "concern-2",
+        "concern-3",
+        "concern-4"
       ],
       "settings": {
-        "layout": "full_bleed",
-        "banner_border": 0,
-        "slide_height": "adapt_image",
-        "slider_visual": "counter",
-        "auto_rotate": false,
-        "hide_navigation": false,
-        "change_slides_speed": 5,
-        "show_text_below": false,
-        "accessibility_info": "Slideshow about our brand"
+        "image_alt": "A woman with freckles and bare skin closes her eyes, turns toward the window light, then presses two fingertips to her cheek",
+        "eyebrow": "Barrier-repair skincare · fragrance-free",
+        "heading": "Skincare for skin that’s",
+        "heading_italic": "had enough.",
+        "text": "Three steps, morning and night. Ceramides in the ratio your skin makes them, nothing that stings, and a barrier that holds water again in 28 days.",
+        "primary_label": "",
+        "primary_link": "",
+        "secondary_label": "Take the 2-minute skin quiz",
+        "secondary_link": "/pages/skin-quiz",
+        "tags_label": "Shop by skin concern",
+        "pick_label": "On her: step 02",
+        "proof_label": "Results and promises",
+        "rating": "4.8",
+        "review_count": "3,912",
+        "reviews_link": "/#reviews",
+        "stat_1": "−31%",
+        "stat_1_text": "water loss in 28 days*",
+        "stat_2": "60 days",
+        "stat_2_text": "to use it all, or a refund"
       }
     },
     "collection_list_CkdTEU": {
@@ -673,7 +696,7 @@
     }
   },
   "order": [
-    "8501c1ae-8c44-4ae6-9462-f5b4f385fe40",
+    "glowwmint_hero",
     "collection_list_CkdTEU",
     "featured_collection_best_sellers",
     "featured_product_pNbQEH",

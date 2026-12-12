@@ -1,0 +1,9 @@
+{%- comment -%} Usage: {% render 'stars', rating: 4.8, size: 14 %} {%- endcomment -%}
+{%- assign size = size | default: 14 -%}
+{%- assign r = rating | times: 2 | round | divided_by: 2.0 -%}
+<span class="gm-stars" role="img" aria-label="{{ rating }} out of 5 stars">
+  {%- for i in (1..5) -%}
+    {%- assign half = i | minus: 0.5 -%}
+    <svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.6 5.5 5.9.7-4.4 4 1.2 5.9L12 16.3l-5.3 3 1.2-5.9-4.4-4 5.9-.7L12 3.2Z" fill="{% if i <= r %}currentColor{% else %}none{% endif %}" {% if i > r and half <= r %}fill-opacity=".35" {% endif %}stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  {%- endfor -%}
+</span>

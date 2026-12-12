@@ -1,0 +1,373 @@
+{%- comment -%}
+  GlowwMint Interactive Portrait Hero Banner:
+  Cut-out portrait clip/poster on botanical mint gradient with concern hotspot links
+  pointing to category/concern collections, skin quiz CTA, and clinical proof row.
+{%- endcomment -%}
+
+<style>
+  @font-face {
+    font-family: 'GlowwMint Erode';
+    src: url('{{ "erode-300i.woff2" | asset_url }}') format('woff2');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+  }
+</style>
+
+{{ 'section-glowwmint-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'glowwmint-hero.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign p = section.settings.primary_product
+  assign pick = section.settings.pick_product
+  assign webm = 'glowwmint-hero-clip.webm' | asset_url
+  assign hevc = 'glowwmint-hero-clip-hevc.mp4' | asset_url
+  assign webm_hd = 'glowwmint-hero-clip-hd.webm' | asset_url
+  assign hevc_hd = 'glowwmint-hero-clip-hd-hevc.mp4' | asset_url
+  if section.settings.webm_url != blank
+    assign webm = section.settings.webm_url
+    assign webm_hd = section.settings.webm_url
+  endif
+  if section.settings.hevc_url != blank
+    assign hevc = section.settings.hevc_url
+    assign hevc_hd = section.settings.hevc_url
+  endif
+-%}
+
+<section class="gm-hero" aria-labelledby="gm-hero-title-{{ section.id }}">
+  <div class="gm-hero__light" aria-hidden="true"></div>
+  <div class="gm-hero__container gm-hero__grid">
+    <div class="gm-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="gm-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h1 id="gm-hero-title-{{ section.id }}" class="gm-hero__h">
+        <span class="gm-hero__h1">{{ section.settings.heading | escape }}</span>
+        {%- if section.settings.heading_italic != blank -%}
+          <em class="gm-hero__em">{{ section.settings.heading_italic | escape }}</em>
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.text != blank -%}
+        <p class="gm-hero__lede">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+
+      <div class="gm-hero__ctas">
+        {%- if p != blank and section.settings.primary_label != blank -%}
+          <a class="gm-btn gm-btn--primary" href="{{ p.url }}">
+            {{ section.settings.primary_label | escape }}
+            <span class="gm-btn__sep" aria-hidden="true"></span>
+            {{ p.price | money_without_trailing_zeros }}
+          </a>
+          {%- if section.settings.secondary_label != blank -%}
+            <a class="gm-textlink" href="{{ section.settings.secondary_link | default: '/pages/skin-quiz' }}">
+              {{ section.settings.secondary_label | escape }}
+            </a>
+          {%- endif -%}
+        {%- elsif section.settings.primary_label != blank and section.settings.primary_link != blank -%}
+          <a class="gm-btn gm-btn--primary" href="{{ section.settings.primary_link }}">
+            {{ section.settings.primary_label | escape }}
+          </a>
+          {%- if section.settings.secondary_label != blank -%}
+            <a class="gm-textlink" href="{{ section.settings.secondary_link | default: '/pages/skin-quiz' }}">
+              {{ section.settings.secondary_label | escape }}
+            </a>
+          {%- endif -%}
+        {%- elsif section.settings.secondary_label != blank -%}
+          <a class="gm-btn gm-btn--primary" href="{{ section.settings.secondary_link | default: '/pages/skin-quiz' }}">
+            {{ section.settings.secondary_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <figure
+      class="gm-hero__stage"
+      data-hero-stage
+      data-webm="{{ webm }}"
+      data-hevc="{{ hevc }}"
+      data-webm-hd="{{ webm_hd }}"
+      data-hevc-hd="{{ hevc_hd }}"
+    >
+      <span class="gm-hero__scan" aria-hidden="true"></span>
+      {%- if section.settings.poster != blank -%}
+        {{
+          section.settings.poster
+          | image_url: width: 1280
+          | image_tag:
+            widths: '640, 960, 1280',
+            sizes: '(min-width: 900px) 44vw, 80vw',
+            class: 'gm-hero__poster',
+            fetchpriority: 'high',
+            loading: 'eager',
+            alt: section.settings.image_alt
+        }}
+      {%- else -%}
+        <img
+          class="gm-hero__poster"
+          src="{{ 'glowwmint-hero-poster.webp' | asset_url }}"
+          srcset="{{ 'glowwmint-hero-poster.webp' | asset_url }} 640w, {{ 'glowwmint-hero-poster-hd.webp' | asset_url }} 712w"
+          sizes="(min-width: 900px) 44vw, 72vw"
+          width="640"
+          height="800"
+          alt="{{ section.settings.image_alt | escape }}"
+          fetchpriority="high"
+          decoding="async"
+        >
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="gm-hero__tags" role="list" aria-label="{{ section.settings.tags_label | escape }}">
+          {%- for block in section.blocks -%}
+            <li
+              class="gm-hero__tag gm-hero__tag--{{ block.settings.side }}"
+              style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%; --i: {{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <a href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+                <span>{{ block.settings.label | escape }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if pick != blank -%}
+        <a class="gm-hero__pick" href="{{ pick.url }}">
+          {%- if pick.featured_media -%}
+            {{ pick.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', width: 48, height: 60, alt: '' }}
+          {%- endif -%}
+          <span>
+            <span class="gm-hero__pick-k">{{ section.settings.pick_label | escape }}</span>
+            <strong>{{ pick.title | escape }}</strong>
+            <span class="gm-hero__pick-p">{{ pick.price | money_without_trailing_zeros }}</span>
+          </span>
+        </a>
+      {%- endif -%}
+    </figure>
+
+    <ul class="gm-hero__proof" role="list" aria-label="{{ section.settings.proof_label | escape }}">
+      {%- if section.settings.rating != blank -%}
+        <li>
+          <a href="{{ section.settings.reviews_link | default: '/#reviews' }}">
+            <span>
+              <strong>{{ section.settings.rating | escape }}</strong>
+              {% render 'stars', rating: section.settings.rating, size: 14 %}
+            </span>
+            <span>from {{ section.settings.review_count | escape }} verified reviews</span>
+          </a>
+        </li>
+      {%- endif -%}
+      {%- if section.settings.stat_1 != blank -%}
+        <li>
+          <strong>{{ section.settings.stat_1 | escape }}</strong>
+          <span>{{ section.settings.stat_1_text | escape }}</span>
+        </li>
+      {%- endif -%}
+      {%- if section.settings.stat_2 != blank -%}
+        <li>
+          <strong>{{ section.settings.stat_2 | escape }}</strong>
+          <span>{{ section.settings.stat_2_text | escape }}</span>
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GlowwMint Hero Banner",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "header", "content": "Portrait & Clip" },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Portrait image (transparent cutout)",
+      "info": "Leave empty to use the built-in GlowwMint portrait poster."
+    },
+    {
+      "type": "text",
+      "id": "webm_url",
+      "label": "VP9 alpha WebM URL",
+      "info": "Leave empty to use the built-in portrait clip."
+    },
+    {
+      "type": "text",
+      "id": "hevc_url",
+      "label": "HEVC alpha MP4 URL (Safari)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description",
+      "default": "A woman with freckles and bare skin closes her eyes, turns toward the window light, then presses two fingertips to her cheek"
+    },
+    { "type": "header", "content": "Copy & CTAs" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Barrier-repair skincare · fragrance-free"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Skincare for skin that’s"
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Heading, italic line",
+      "default": "had enough."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Three steps, morning and night. Ceramides in the ratio your skin makes them, nothing that stings, and a barrier that holds water again in 28 days."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "info": "Optional; leave empty to use the quiz link as the primary button."
+    },
+    {
+      "type": "product",
+      "id": "primary_product",
+      "label": "Primary button product",
+      "info": "Shows price on the primary button when selected."
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button fallback link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Quiz / secondary CTA label",
+      "default": "Take the 2-minute skin quiz"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Quiz / secondary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "tags_label",
+      "label": "Concern links, screen-reader label",
+      "default": "Shop by skin concern"
+    },
+    { "type": "header", "content": "Product beside portrait (optional)" },
+    {
+      "type": "product",
+      "id": "pick_product",
+      "label": "Featured pick product"
+    },
+    {
+      "type": "text",
+      "id": "pick_label",
+      "label": "Label",
+      "default": "On her: step 02"
+    },
+    { "type": "header", "content": "Proof Row" },
+    {
+      "type": "text",
+      "id": "proof_label",
+      "label": "Label for screen readers",
+      "default": "Results and promises"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Store rating",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "3,912"
+    },
+    {
+      "type": "url",
+      "id": "reviews_link",
+      "label": "Reviews link"
+    },
+    {
+      "type": "text",
+      "id": "stat_1",
+      "label": "Stat 1 value",
+      "default": "−31%"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_text",
+      "label": "Stat 1 text",
+      "default": "water loss in 28 days*"
+    },
+    {
+      "type": "text",
+      "id": "stat_2",
+      "label": "Stat 2 value",
+      "default": "60 days"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_text",
+      "label": "Stat 2 text",
+      "default": "to use it all, or a refund"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "concern",
+      "name": "Concern link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Redness" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "range", "id": "x", "label": "Point across the clip", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 68 },
+        { "type": "range", "id": "y", "label": "Point down the clip", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 51 },
+        {
+          "type": "select",
+          "id": "side",
+          "label": "Label side",
+          "options": [
+            { "value": "l", "label": "Left" },
+            { "value": "r", "label": "Right" }
+          ],
+          "default": "r"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GlowwMint Hero Banner",
+      "blocks": [
+        {
+          "type": "concern",
+          "settings": { "label": "Dullness", "link": "/collections/all/concern-dullness", "x": 35, "y": 27, "side": "l" }
+        },
+        {
+          "type": "concern",
+          "settings": { "label": "Tightness", "link": "/collections/all/concern-tightness", "x": 58, "y": 25, "side": "r" }
+        },
+        {
+          "type": "concern",
+          "settings": { "label": "Redness", "link": "/collections/all/concern-redness", "x": 68, "y": 51, "side": "r" }
+        },
+        {
+          "type": "concern",
+          "settings": { "label": "Breakouts", "link": "/collections/all/concern-breakouts", "x": 41, "y": 67, "side": "l" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
